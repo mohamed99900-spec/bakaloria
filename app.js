@@ -106,6 +106,7 @@ function chrome(inner, opts = {}) {
       <a href="#/" class="${cur === '' ? 'on' : ''}">الشات${icon(ICONS.chat)}</a>
       <a href="#/subjects" class="${['subjects', 'subject', 'lesson'].includes(cur) ? 'on' : ''}">المواد والدروس${icon(ICONS.book)}</a>
       <a href="#/saved" class="${cur === 'saved' ? 'on' : ''}">المحفوظات${icon(ICONS.book)}</a>
+      <a href="#/library" class="${cur === 'library' ? 'on' : ''}">المكتبة${icon(ICONS.book)}</a>
       <a href="#/system" class="${cur === 'system' ? 'on' : ''}">نظام البكالوريا${icon(ICONS.info)}</a>
     </nav>
     <div class="dr-sep"></div>
@@ -300,8 +301,7 @@ function mountUpload(getExtra, setExtra, onRead) {
       const text = texts.map((t, k) => `[صفحة ${k + 1}] ${t}`).join('\n');
       return { kind: 'text', text, pages: n };
     }
-    // a scanned PDF goes to the reader whole when it fits, otherwise page by page
-    if (file.size <= 8 * 1024 * 1024) return { kind: 'pdf', file, pages: n };
+    // a scanned PDF is read page by page as images
     const cap = Math.min(n, 36);
     const images = [];
     for (let p = 1; p <= cap; p += 6) {
@@ -369,6 +369,7 @@ function mountUpload(getExtra, setExtra, onRead) {
       const all = texts.filter(Boolean).join('\n\n').slice(0, 60000);
       if (!all) throw new Error('الملفات مش مقروءة، جرّب صور أو ملف تاني.');
       setExtra((getExtra() + '\n\n' + all).slice(-60000));
+      body.innerHTML = `تمت قراءة ${ar(files.length)} ${files.length === 1 ? 'ملف' : 'ملفات'}${note}.`;
       if (onRead) { onRead(files.length, note); }
       else body.innerHTML = `تمت قراءة ${ar(files.length)} ${files.length === 1 ? 'ملف' : 'ملفات'}${note}.`;
     } catch (e) { body.innerHTML = plain(e); }
@@ -399,12 +400,19 @@ function md(t) {
 }
 async function api(path, body) {
   for (let attempt = 0; attempt < 2; attempt++) {
+    const ac = new AbortController();
+    const tm = setTimeout(() => ac.abort(), attempt === 0 ? 75000 : 45000);
     let r;
-    try { r = await fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }); }
-    catch { if (attempt === 0) { await new Promise(s => setTimeout(s, 1500)); continue; } throw new Error('مفيش اتصال، جرّب تاني.'); }
+    try { r = await fetch(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: ac.signal }); }
+    catch (e) {
+      clearTimeout(tm);
+      if (attempt === 0) { await new Promise(s => setTimeout(s, 1200)); continue; }
+      throw new Error(ac.signal.aborted ? 'السؤال خد وقت أطول من المعتاد. جرّب تبعته تاني، ولو حصل تاني اختصره شوية.' : 'مفيش اتصال، جرّب تاني.');
+    }
+    clearTimeout(tm);
     const j = await r.json().catch(() => ({}));
     if (r.ok) return j;
-    if (r.status === 503 && attempt === 0) { await new Promise(s => setTimeout(s, 2500)); continue; }
+    if ((r.status === 503 || r.status === 429) && attempt === 0) { await new Promise(s => setTimeout(s, 2500)); continue; }
     throw new Error(j.error || 'بنجهّز الدرس دلوقتي… استنى ثانية وجرّب تاني.');
   }
 }
@@ -589,8 +597,26 @@ function viewLesson(id) {
     if (busy) return; busy = true; app.querySelectorAll('.btn').forEach(x => x.disabled = true);
     if (label) add('u', `<div class="body">${esc(label)}</div>`);
     const t = typing();
-    try { t.innerHTML = bubble(render(await api(path, { lessonId: id, ...body }))); }
-    catch (e) { t.innerHTML = bubble(plain(e)); }
+    try {
+      const req = api(path, { lessonId: id, ...body });
+      const res = path === '/api/explain'
+        ? await Promise.race([req, new Promise((_, rej) => setTimeout(() => rej(new Error('slow')), 20000))])
+        : await req;
+      t.innerHTML = bubble(render(res));
+    }
+    catch (e) {
+      if (path === '/api/explain') {
+        // الشرح الطويل ممكن ياخد وقت أو يفشل؛ الشات بيرد أسرع، فنجرّبه بدل رسالة الخطأ
+        try {
+          const j = await api('/api/chat', { lessonId: id, message: 'اشرح الدرس ده' });
+          cache(id, 'ex', j.text);
+          t.innerHTML = bubble(md(j.text));
+          busy = false; app.querySelectorAll('.btn').forEach(x => x.disabled = false); chat.scrollTop = chat.scrollHeight;
+          return;
+        } catch (e2) { }
+      }
+      t.innerHTML = bubble(plain(e));
+    }
     busy = false; app.querySelectorAll('.btn').forEach(x => x.disabled = false); chat.scrollTop = chat.scrollHeight;
   }
   let lastExport = 'lesson';
@@ -617,10 +643,12 @@ function viewLesson(id) {
   show(0);
 }
 
+const LV = { basic: 'أساسي', mid: 'متوسط', advanced: 'متقدم' };
+const lvlChip = q => q.level && LV[q.level] ? `<span class="lvl lvl-${q.level}">${LV[q.level]}</span> ` : '';
 function quizHTML(qs) {
   return `<h2>أسئلة من الدرس</h2>` + qs.map((q, i) => q.type === 'mcq' && Array.isArray(q.choices)
-    ? `<div class="q" data-a="${+q.answer}"><b>${ar(i + 1)}. ${esc(q.q)}</b><div class="opts">${q.choices.map(c => `<button class="opt">${esc(c)}</button>`).join('')}</div><div class="rev" hidden>الإجابة الصحيحة: ${esc(q.choices[+q.answer] ?? '')}${q.why ? ' — ' + esc(stripPages(q.why)) : ''}</div></div>`
-    : `<div class="q"><b>${ar(i + 1)}. ${esc(q.q)}</b><div><button class="chip show" style="margin-top:10px">أظهر الإجابة</button><div class="rev" hidden>${esc(stripPages(q.answer))}</div></div></div>`).join('');
+    ? `<div class="q" data-a="${+q.answer}">${lvlChip(q)}<b>${ar(i + 1)}. ${esc(q.q)}</b><div class="opts">${q.choices.map(c => `<button class="opt">${esc(c)}</button>`).join('')}</div><div class="rev" hidden>الإجابة الصحيحة: ${esc(q.choices[+q.answer] ?? '')}${q.why ? ' — ' + esc(stripPages(q.why)) : ''}</div></div>`
+    : `<div class="q">${lvlChip(q)}<b>${ar(i + 1)}. ${esc(q.q)}</b><div><button class="chip show" style="margin-top:10px">أظهر الإجابة</button><div class="rev" hidden>${esc(stripPages(q.answer))}</div></div></div>`).join('');
 }
 
 /* ---------------- shared exam link ---------------- */
@@ -732,11 +760,11 @@ function docHTML(id, kind = 'lesson') {
 }
 async function ensureLessonText(id) {
   let ex = cached(id, 'ex'), qs = cached(id, 'q');
-  if (!ex) { ex = (await api('/api/explain', { lessonId: id })).text; cache(id, 'ex', ex); }
+  if (!ex) { try { ex = (await api('/api/explain', { lessonId: id })).text; } catch (e) { ex = (await api('/api/chat', { lessonId: id, message: 'اشرح الدرس ده' })).text; } cache(id, 'ex', ex); }
   if (!qs) { qs = (await api('/api/questions', { lessonId: id })).questions; cache(id, 'q', qs); }
 }
 // The file is the app's own summary of the lesson: cover, summary, questions, model answers.
-async function renderDoc(html) {
+async function renderDoc(html, raw) {
   await ensurePdfTools();
   if (!window.html2canvas || !window.jspdf) throw new Error('حاول تاني بعد شوية.');
   const { jsPDF } = window.jspdf;
@@ -745,7 +773,7 @@ async function renderDoc(html) {
   const wrap = document.createElement('div');
   wrap.style.cssText = 'position:absolute;top:0;left:0;width:794px;direction:ltr;z-index:-1;background:#fff';
   const host = document.createElement('div'); host.className = 'doc pdfdoc'; host.setAttribute('dir', 'rtl');
-  host.innerHTML = `<div class="pdfin">${html}</div>`;
+  host.innerHTML = raw ? html : `<div class="pdfin">${html}</div>`;
   host.style.cssText = 'width:794px;max-width:none;margin:0;padding:0';
   wrap.append(host); document.body.append(wrap);
   const sy = window.scrollY, sx = window.scrollX; window.scrollTo(0, 0);
@@ -846,13 +874,28 @@ async function deliverExamPdf(id) {
   catch (e) { toast('حاول تاني بعد شوية.'); }
 }
 async function makeChatPdf(target, q, a) {
-  target.innerHTML = '<span class="ava">ب</span><div class="body"><span class="typing"><i></i><i></i><i></i></span></div>';
+  let box = target || document.getElementById('chat');
+  if (!box) return;
+  if (!box.classList || !box.classList.contains('body')) {
+    box.innerHTML = '<span class="ava">ب</span><div class="body"></div>';
+    box = box.querySelector('.body') || box;
+  }
+  box.querySelectorAll('.pdfslot,.pdfnote').forEach(x => x.remove());
+  const slot = document.createElement('div');
+  slot.className = 'pdfslot';
+  slot.innerHTML = '<span class="typing"><i></i><i></i><i></i></span>';
+  box.append(slot);
+  const chat = document.getElementById('chat'); if (chat) chat.scrollTop = chat.scrollHeight;
   try {
     const blob = await buildChatPdfText(q, a);
     const name = 'ملخص بكالوريا.pdf';
-    target.innerHTML = `<span class="ava">ب</span><div class="body">${pdfCardHtml('ملخص من الشات', keepFile(blob, name), blob.size)}</div>`;
-  } catch (e) { target.innerHTML = `<span class="ava">ب</span><div class="body">${plain(e)}</div>`; }
-  const chat = document.getElementById('chat'); if (chat) chat.scrollTop = chat.scrollHeight;
+    slot.innerHTML = pdfCardHtml('ملخص من الشات', keepFile(blob, name), blob.size);
+  } catch (e) {
+    const nid = String(++cpSeq); cpStore.set(nid, { q, a });
+    slot.className = 'pdfnote';
+    slot.innerHTML = `<span>مقدرتش أجهّز ملف PDF دلوقتي — الإجابة فوق زي ما هي. </span><button class="btn ghost" data-cpdf="${nid}">جرّب تاني</button>`;
+  }
+  if (chat) chat.scrollTop = chat.scrollHeight;
 }
 
 /* ---------- PDF: نص عربي مرسوم بالخط، بتشكيل المتصفح نفسه ---------- */
@@ -1012,7 +1055,7 @@ async function viewPrint(id) {
   app.innerHTML = `<div class="printbar"><button class="btn gold" id="pb" disabled>جاري تجهيز الدرس…</button><a class="btn ghost" href="#/lesson/${id}">رجوع للدرس</a></div><div class="doc" id="doc"><p>جاري تجهيز ملف الدرس…</p></div>`;
   let ex = cached(id, 'ex'), qs = cached(id, 'q');
   try {
-    if (!ex) { ex = (await api('/api/explain', { lessonId: id })).text; cache(id, 'ex', ex); }
+    if (!ex) { try { ex = (await api('/api/explain', { lessonId: id })).text; } catch (e) { ex = (await api('/api/chat', { lessonId: id, message: 'اشرح الدرس ده' })).text; } cache(id, 'ex', ex); }
     if (!qs) { qs = (await api('/api/questions', { lessonId: id })).questions; cache(id, 'q', qs); }
   } catch (e) { $('#doc').innerHTML = `<p>${plain(e)}</p>`; return; }
   $('#doc').innerHTML = docHTML(id, 'lesson');
@@ -1021,6 +1064,17 @@ async function viewPrint(id) {
 }
 
 /* ---------------- المحفوظات ---------------- */
+const LIBSUB = { arabic: 'اللغة العربية', math: 'الرياضيات', physics: 'الفيزياء', chem: 'الكيمياء', biz: 'إدارة الأعمال', history: 'التاريخ الوطني', psych: 'علم النفس', prog: 'البرمجة والذكاء الاصطناعي', english: 'اللغة الإنجليزية', acct: 'المحاسبة', fr: 'الفرنسية', de: 'الألمانية', it: 'الإيطالية', es: 'الإسبانية', zh: 'الصينية' };
+async function viewLibrary() {
+  chrome(`<section class="hero sm"><div class="kicker"><span></span>مكتبتك<span></span></div><h1>المكتبة</h1><p id="libp">بنحمّل الكتب…</p></section><div id="libl"></div>`);
+  let books = [];
+  try { const r = await fetch('/data/library.json', { cache: 'no-store' }); books = (await r.json()).books || []; } catch { }
+  const box = document.getElementById('libl'); if (!box) return;
+  document.getElementById('libp').textContent = books.length ? ar(books.length) + ' ملف' : 'المكتبة مش متاحة دلوقتي، جرّب بعد شوية.';
+  const g = {}; books.forEach(b => (g[b.subject] = g[b.subject] || []).push(b));
+  const mb = n => ar(Math.max(1, Math.round(n / 1048576))) + ' ميجا';
+  box.innerHTML = Object.keys(g).map(k => `<h3 style="margin:18px 4px 8px">${esc(LIBSUB[k] || k)}</h3>` + g[k].map(b => `<a class="ls on" style="display:block;margin:6px 0" href="${esc(b.url)}" target="_blank" rel="noopener"><span class="ls-t">${esc(b.title)}</span><span class="ls-k">${esc(b.publisher || '')} · ${mb(b.size || 0)}${b.rating ? ' · ★ ' + esc(b.rating) : ''}</span><span class="ls-go">افتح ←</span></a>`).join('')).join('');
+}
 function viewSaved() {
   const all = savedAll();
   chrome(`<section class="hero sm"><div class="kicker"><span></span>مراجعتك<span></span></div><h1>المحفوظات</h1>
@@ -1040,7 +1094,7 @@ document.addEventListener('click', e => {
 /* ---------------- نظام البكالوريا ---------------- */
 let SYS = null;
 async function viewSystem() {
-  if (!SYS) { try { SYS = await (await fetch('./data/system.json')).json(); } catch { SYS = { sections: [] }; } }
+  if (!SYS) { try { SYS = await (await fetch('/data/system.json')).json(); } catch { SYS = { sections: [] }; } }
   const secs = (SYS.sections || []).map(s => `<div class="sec sy"><h2>${esc(s.title)}</h2><ul class="syl">${s.items.map(i => `<li>${esc(i.t)}</li>`).join('')}</ul></div>`).join('');
   const srcs = [...new Set((SYS.sections || []).flatMap(s => s.items.map(i => i.s && i.s.url)).filter(Boolean))];
   chrome(`<section class="hero sm"><div class="kicker"><span></span>دليل الطالب<span></span></div><h1>نظام البكالوريا</h1>
@@ -1071,14 +1125,15 @@ async function route() {
   const opening = firstLoad; firstLoad = false;
   const path = location.pathname.replace(/\/+$/, '');
   if (path.startsWith('/e/')) {
-    if (!S.cur) S.cur = await (await fetch('./data/curriculum.json')).json();
+    if (!S.cur) S.cur = await (await fetch('/data/curriculum.json')).json();
     return viewExamLink(path.slice(3).replace(/[^a-z0-9]/g, ''));
   }
-  if (!S.cur) S.cur = await (await fetch('./data/curriculum.json')).json();
+  if (!S.cur) S.cur = await (await fetch('/data/curriculum.json')).json();
   const h = location.hash.replace(/^#/, '') || '/'; const p = h.split('/').filter(Boolean);
   window.scrollTo(0, 0);
   if (!p.length) return viewChat(opening ? 'new' : undefined);
   if (p[0] === 'chat') return viewChat(p[1] || 'new');
+  if (p[0] === 'library') return viewLibrary();
   if (p[0] === 'saved') return viewSaved();
   if (p[0] === 'system') return viewSystem();
   if (p[0] === 'tracks') return viewTrack();
@@ -1091,3 +1146,137 @@ async function route() {
   location.hash = '#/';
 }
 addEventListener('hashchange', route); route();
+
+(function(){try{const st=document.createElement('style');st.textContent='.pdfslot{margin-top:10px}.pdfnote{margin-top:10px;font-size:14px;color:#c9c3b4;display:flex;gap:8px;align-items:center;flex-wrap:wrap}';document.head.append(st);}catch(e){}})();
+
+/* ---------------- شهادة إتمام الامتحان ---------------- */
+(function () {
+  const toEn = s => String(s || '').replace(/[\u0660-\u0669]/g, d => String('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669'.indexOf(d)));
+  const numOf = s => { const t = toEn(s).replace(/[^\d.]/g, ''); return t ? parseFloat(t) : 0; };
+  function certHTML(o) {
+  var G = '#C8A24A', GD = '#6E5214', INK = '#241D12', MU = '#6B5B41', FAINT = '#8C7A5A';
+  var nm = String(o.name || '');
+  var nfs = nm.length > 26 ? 29 : nm.length > 18 ? 36 : 46;
+  var subj = String(o.subject || '');
+  var sfs = subj.length > 46 ? 19 : subj.length > 30 ? 22 : 25;
+  var pct = ar(o.pct) + '\u066a';
+  var grade = (o.score && o.total) ? ('\u0627\u0644\u062f\u0631\u062c\u0629 ' + ar(o.score) + ' \u0645\u0646 ' + ar(o.total)) : '\u0646\u0633\u0628\u0629 \u0627\u0644\u0646\u062c\u0627\u062d';
+  var lab = String(o.label || '');
+  if (!lab || lab.indexOf('\u0645\u062d\u062a\u0627\u062c') >= 0 || lab.indexOf('\u0636\u0639\u064a\u0641') >= 0 || lab.indexOf('\u0631\u0627\u0633\u0628') >= 0) lab = '\u0625\u062a\u0645\u0627\u0645 \u0627\u0644\u0627\u062e\u062a\u0628\u0627\u0631';
+  var br = function (pos) {
+    return '<div style="position:absolute;' + pos + ';width:42px;height:42px;border:0;border-color:' + G + ';border-style:solid;border-width:2px;opacity:.85"></div>';
+  };
+  return '<div dir="rtl" style="width:794px;height:1122px;box-sizing:border-box;position:relative;overflow:hidden;' +
+      'background:linear-gradient(165deg,#FFFDF7 0%,#FCF4E0 42%,#F6EBCF 100%);' +
+      'font-family:Tajawal,system-ui,-apple-system,sans-serif;color:' + INK + ';letter-spacing:0">' +
+
+    '<div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% -8%,rgba(200,162,74,.20),rgba(255,255,255,0) 58%)"></div>' +
+    '<div style="position:absolute;inset:17px;border:2px solid ' + G + '"></div>' +
+    '<div style="position:absolute;inset:23px;border:1px solid rgba(200,162,74,.5)"></div>' +
+    '<div style="position:absolute;top:34px;right:34px;width:46px;height:46px;border:0;border-color:' + G + ';border-style:solid;border-width:2px;border-left:0;border-bottom:0"></div>' +
+    '<div style="position:absolute;top:34px;left:34px;width:46px;height:46px;border:0;border-color:' + G + ';border-style:solid;border-width:2px;border-right:0;border-bottom:0"></div>' +
+    '<div style="position:absolute;bottom:34px;right:34px;width:46px;height:46px;border:0;border-color:' + G + ';border-style:solid;border-width:2px;border-left:0;border-top:0"></div>' +
+    '<div style="position:absolute;bottom:34px;left:34px;width:46px;height:46px;border:0;border-color:' + G + ';border-style:solid;border-width:2px;border-right:0;border-top:0"></div>' +
+
+    '<div style="position:relative;height:100%;box-sizing:border-box;padding:56px 64px 44px;display:flex;flex-direction:column;align-items:center;text-align:center">' +
+
+      '<div style="width:74px;height:74px;border-radius:50%;border:1.5px solid ' + G + ';display:flex;align-items:center;justify-content:center;background:rgba(200,162,74,.10);font-family:Amiri,serif;font-weight:700;font-size:35px;color:' + GD + '">\u0628</div>' +
+      '<div style="margin-top:10px;font-size:14px;font-weight:700;color:' + GD + '">\u0628\u0643\u0627\u0644\u0648\u0631\u064a\u0627</div>' +
+
+      '<div style="margin-top:22px;font-family:Amiri,serif;font-weight:700;font-size:48px;line-height:1.25;color:' + GD + '">\u0634\u0643\u0631 \u0648\u062a\u0642\u062f\u064a\u0631</div>' +
+      '<div style="margin-top:4px;font-size:10px;letter-spacing:3.6px;color:#A08A5C">CERTIFICATE OF APPRECIATION</div>' +
+      '<div style="margin-top:14px;display:flex;align-items:center;gap:10px;width:280px">' +
+        '<span style="flex:1;height:1px;background:rgba(200,162,74,.65)"></span>' +
+        '<span style="width:7px;height:7px;background:' + G + ';transform:rotate(45deg)"></span>' +
+        '<span style="flex:1;height:1px;background:rgba(200,162,74,.65)"></span>' +
+      '</div>' +
+
+      '<div style="flex:1;min-height:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%">' +
+        '<div style="font-size:16px;color:' + MU + '">\u062a\u064f\u0642\u062f\u0650\u0651\u0645 \u0645\u0646\u0635\u0629 \u0628\u0643\u0627\u0644\u0648\u0631\u064a\u0627 \u0647\u0630\u0647 \u0627\u0644\u0634\u0647\u0627\u062f\u0629 \u0625\u0644\u0649</div>' +
+        '<div style="margin-top:12px;width:100%;max-width:640px;font-family:Amiri,serif;font-weight:700;font-size:' + nfs + 'px;line-height:1.45;color:' + INK + ';overflow-wrap:break-word">' + esc(nm) + '</div>' +
+        '<div style="margin-top:8px;width:100%;max-width:520px;height:1px;background:rgba(200,162,74,.55)"></div>' +
+        '<div style="margin-top:20px;font-size:16px;color:' + MU + '">\u062a\u0642\u062f\u064a\u0631\u064b\u0627 \u0644\u0627\u062c\u062a\u064a\u0627\u0632\u0647 \u0627\u062e\u062a\u0628\u0627\u0631 \u0645\u0627\u062f\u0629</div>' +
+        '<div style="margin-top:8px;width:100%;max-width:660px;font-family:Amiri,serif;font-weight:700;font-size:' + sfs + 'px;line-height:1.5;color:' + INK + ';overflow-wrap:break-word">' + esc(subj) + '</div>' +
+        '<div style="margin-top:22px;display:flex;align-items:stretch;border:1px solid rgba(200,162,74,.7);border-radius:999px;overflow:hidden;background:rgba(255,255,255,.55)">' +
+          '<div style="padding:12px 30px;display:flex;flex-direction:column;justify-content:center;align-items:center">' +
+            '<span style="font-family:Amiri,serif;font-weight:700;font-size:30px;color:' + GD + ';line-height:1.2">' + pct + '</span>' +
+            '<span style="font-size:12px;color:' + FAINT + '">\u0627\u0644\u0646\u062a\u064a\u062c\u0629</span>' +
+          '</div>' +
+          '<div style="width:1px;background:rgba(200,162,74,.45)"></div>' +
+          '<div style="padding:12px 30px;display:flex;flex-direction:column;justify-content:center;align-items:center">' +
+            '<span style="font-size:17px;font-weight:700;color:' + INK + '">' + esc(lab) + '</span>' +
+            '<span style="font-size:12px;color:' + FAINT + '">' + grade + '</span>' +
+          '</div>' +
+        '</div>' +
+        '<div style="margin-top:24px;font-size:15px;line-height:1.95;color:' + MU + ';max-width:580px">\u0648\u0630\u0644\u0643 \u0628\u0639\u062f \u0627\u062c\u062a\u064a\u0627\u0632\u0647 \u0627\u0644\u0627\u062e\u062a\u0628\u0627\u0631 \u0627\u0644\u0625\u0644\u0643\u062a\u0631\u0648\u0646\u064a \u0628\u0646\u062c\u0627\u062d\u060c \u0645\u062a\u0645\u0646\u064a\u0646 \u0644\u0647 \u062f\u0648\u0627\u0645 \u0627\u0644\u062a\u0648\u0641\u064a\u0642 \u0648\u0627\u0644\u062a\u0641\u0648\u0642.</div>' +
+      '</div>' +
+
+
+      '<div style="width:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:16px">' +
+        '<div style="flex:1;text-align:right;font-size:13px;color:' + MU + '">' +
+          '<div style="font-size:11px;color:' + FAINT + '">\u0627\u0644\u062a\u0627\u0631\u064a\u062e</div>' +
+          '<div style="margin-top:4px;font-weight:700">' + esc(o.date) + '</div>' +
+        '</div>' +
+        '<div style="width:96px;height:96px;border-radius:50%;border:1.5px dashed rgba(200,162,74,.8);display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(200,162,74,.09)">' +
+          '<div style="font-family:Amiri,serif;font-weight:700;font-size:22px;color:' + GD + '">\u0628\u0643\u0627\u0644\u0648\u0631\u064a\u0627</div>' +
+          '<div style="font-size:9px;letter-spacing:1.4px;color:#A08A5C;margin-top:2px">2027</div>' +
+        '</div>' +
+        '<div style="flex:1;text-align:left;font-size:13px;color:' + MU + '">' +
+          '<div style="font-size:11px;color:' + FAINT + '">\u0631\u0642\u0645 \u0627\u0644\u0634\u0647\u0627\u062f\u0629</div>' +
+          '<div style="margin-top:4px;font-weight:700;direction:ltr">' + esc(o.serial) + '</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div style="margin-top:20px;padding-top:14px;border-top:1px solid rgba(200,162,74,.35);width:100%;font-size:12.5px;line-height:1.7;color:' + FAINT + '">' +
+        '\u0634\u0647\u0627\u062f\u0629 \u0625\u062a\u0645\u0627\u0645 \u062f\u0627\u062e\u0644 \u062a\u0637\u0628\u064a\u0642 \u0628\u0643\u0627\u0644\u0648\u0631\u064a\u0627 \u00b7 \u063a\u064a\u0631 \u0645\u0639\u062a\u0645\u062f\u0629 \u0645\u0646 \u0648\u0632\u0627\u0631\u0629 \u0627\u0644\u062a\u0631\u0628\u064a\u0629 \u0648\u0627\u0644\u062a\u0639\u0644\u064a\u0645' +
+      '</div>' +
+
+    '</div></div>';
+}
+  async function makeCert(o) {
+    const blob = await renderDoc(certHTML(o), true);
+    await savePdf(blob, '\u0634\u0647\u0627\u062f\u0629 ' + o.subject + '.pdf');
+  }
+  function attach(card) {
+    if (!card || card.dataset.certcard) return;
+    card.dataset.certcard = '1';
+    const ring = card.querySelector('.ring span');
+    const pct = numOf(ring ? ring.textContent : '');
+    const label = ((card.querySelector('h2') || {}).textContent || '').trim();
+    const detail = toEn(((card.querySelector('p') || {}).textContent || ''));
+    const m = detail.match(/(\d+)\s*\u0635\u062d\s*\u0645\u0646\s*(\d+)/);
+    const ext = ((document.querySelector('#ext') || {}).textContent || '').trim();
+    const heroP = ((document.querySelector('.hero.sm p') || {}).textContent || '').trim();
+    let subject = (ext && ext.indexOf('\u062c\u0627\u0631\u064a') < 0) ? ext : (heroP.split('\u00b7')[0] || '').trim();
+    if (!subject) subject = '\u0627\u0645\u062a\u062d\u0627\u0646 \u0628\u0643\u0627\u0644\u0648\u0631\u064a\u0627';
+    const box = document.createElement('div');
+    box.className = 'certbox';
+    box.style.cssText = 'margin-top:16px;padding:14px;border:1px solid rgba(200,162,74,.5);border-radius:14px;background:rgba(200,162,74,.07);display:flex;flex-direction:column;gap:10px;max-width:360px';
+    box.innerHTML = '<div style="font-size:15px;font-weight:700;color:#F2DFAC">\u0634\u0647\u0627\u062f\u0629 \u0625\u062a\u0645\u0627\u0645</div>' +
+      '<input class="certname" maxlength="40" placeholder="\u0627\u0643\u062a\u0628 \u0627\u0633\u0645\u0643 \u0632\u064a \u0645\u0627 \u064a\u0638\u0647\u0631 \u0641\u064a \u0627\u0644\u0634\u0647\u0627\u062f\u0629" style="width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid rgba(200,162,74,.45);background:rgba(0,0,0,.25);color:inherit;font-family:inherit;font-size:14px">' +
+      '<button class="btn gold" data-cert="1">\u0646\u0632\u0651\u0644 \u0627\u0644\u0634\u0647\u0627\u062f\u0629 (PDF)</button>' +
+      '<div style="font-size:12px;color:#C9C2B0">\u0627\u0644\u0634\u0647\u0627\u062f\u0629 \u0628\u062a\u062a\u0648\u0644\u062f \u0645\u0646 \u0646\u062a\u064a\u062c\u062a\u0643 \u0641\u064a \u0627\u0644\u0627\u0645\u062a\u062d\u0627\u0646 \u062f\u0647.</div>';
+    card.append(box);
+    const inp = box.querySelector('.certname'), btn = box.querySelector('[data-cert]');
+    inp.value = localStorage.getItem('bk:name') || '';
+    btn.onclick = async () => {
+      const nm = (inp.value || '').trim();
+      if (nm.length < 2) { inp.focus(); try { toast('\u0627\u0643\u062a\u0628 \u0627\u0633\u0645\u0643 \u0627\u0644\u0623\u0648\u0644 \u0639\u0634\u0627\u0646 \u064a\u0638\u0647\u0631 \u0641\u064a \u0627\u0644\u0634\u0647\u0627\u062f\u0629.'); } catch (e) { } return; }
+      localStorage.setItem('bk:name', nm);
+      const old = btn.textContent; btn.disabled = true; btn.textContent = '\u0628\u062c\u0647\u0632 \u0627\u0644\u0634\u0647\u0627\u062f\u0629\u2026';
+      try {
+        await makeCert({ name: nm, subject: subject, pct: pct, label: label, score: m ? m[1] : '', total: m ? m[2] : '', date: arDate(), serial: 'BK-' + Date.now().toString(36).toUpperCase().slice(-6) });
+      } catch (e) { try { toast('\u062d\u0627\u0648\u0644 \u062a\u0627\u0646\u064a \u0628\u0639\u062f \u0634\u0648\u064a\u0629.'); } catch (_) { } }
+      finally { btn.textContent = old; btn.disabled = false; }
+    };
+  }
+  const mo = new MutationObserver(list => {
+    for (const mu of list) for (const n of mu.addedNodes) {
+      if (n.nodeType !== 1) continue;
+      if (n.classList && n.classList.contains('result')) attach(n);
+      else if (n.querySelector) { const r = n.querySelector('.result'); if (r) attach(r); }
+    }
+  });
+  try { mo.observe(document.body, { childList: true, subtree: true }); } catch (e) { }
+  document.querySelectorAll('.result').forEach(attach);
+})();
