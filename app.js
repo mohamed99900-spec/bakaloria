@@ -70,18 +70,43 @@ function chatTrim(c) {
 }
 const saveBtn = (lessonId, title, q, a) => `<button class="sv" data-sv="${encodeURIComponent(JSON.stringify([lessonId, title, q, a]))}">حفظ السؤال</button>`;
 const TRACKS = {
-  med: { name: 'طب', sub: 'الفيزياء أو الرياضيات', icon: '<path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z" fill="currentColor"/>', electives: ['فيزياء', 'رياضيات'] },
-  eng: { name: 'هندسة', sub: 'البرمجة أو الكيمياء', icon: '<path d="M12 2l2 3 3.5-.5.5 3.5 3 2-2 3 1 3.5-3.5 1-1.5 3.5-3-2-3 2L7.5 20.5 4 19.5l1-3.5-2-3 3-2 .5-3.5L10 7z M12 9a3 3 0 100 6 3 3 0 000-6z" fill="currentColor" fill-rule="evenodd"/>', electives: ['برمجة', 'كيمياء'] },
-  arts: { name: 'آداب', sub: 'علم النفس أو الفرنساوي', icon: '<path d="M4 4h7a3 3 0 013 3v13a3 3 0 00-3-3H4zM20 4h-3a3 3 0 00-3 3v13a3 3 0 013-3h3z" fill="currentColor"/>', electives: ['علم نفس', 'فرنساوي'] },
-  biz: { name: 'أعمال', sub: 'المحاسبة أو إدارة الأعمال', icon: '<path d="M3 20h18v2H3zM5 11h3v8H5zM10.5 6h3v13h-3zM16 13h3v6h-3z" fill="currentColor"/>', electives: ['محاسبة', 'إدارة أعمال'] },
+  med: { name: 'الطب وعلوم الحياة', sub: 'الرياضيات أو الفيزياء', icon: '<path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z" fill="currentColor"/>', electives: ['رياضيات', 'فيزياء'] },
+  eng: { name: 'الهندسة وعلوم الحاسب', sub: 'الكيمياء أو البرمجة والذكاء الاصطناعي', icon: '<path d="M12 2l2 3 3.5-.5.5 3.5 3 2-2 3 1 3.5-3.5 1-1.5 3.5-3-2-3 2L7.5 20.5 4 19.5l1-3.5-2-3 3-2 .5-3.5L10 7z M12 9a3 3 0 100 6 3 3 0 000-6z" fill="currentColor" fill-rule="evenodd"/>', electives: ['كيمياء', 'برمجة'] },
+  biz: { name: 'الأعمال', sub: 'المحاسبة أو إدارة الأعمال', icon: '<path d="M3 20h18v2H3zM5 11h3v8H5zM10.5 6h3v13h-3zM16 13h3v6h-3z" fill="currentColor"/>', electives: ['محاسبة', 'إدارة أعمال'] },
+  arts: { name: 'الآداب والفنون', sub: 'علم النفس أو لغة أجنبية ثانية', icon: '<path d="M4 4h7a3 3 0 013 3v13a3 3 0 00-3-3H4zM20 4h-3a3 3 0 00-3 3v13a3 3 0 013-3h3z" fill="currentColor"/>', electives: ['علم نفس', 'لغة أجنبية ثانية'] },
 };
-const COMMON = [{ id: 'arabic', name: 'اللغة العربية', sub: 'مادة مشتركة', on: true }, { id: 'english', name: 'English', sub: 'مادة مشتركة' }, { id: 'history', name: 'التاريخ', sub: 'مادة مشتركة' }];
-const ELECTIVE_SUBJECT = { 'فيزياء': 'physics', 'كيمياء': 'chem', 'إدارة أعمال': 'biz', 'رياضيات': 'math', 'برمجة': 'prog', 'علم النفس': 'psych', 'محاسبة': 'acct', 'فرنساوي': 'fr' };
+const COMMON = [
+  { id: 'arabic', name: 'اللغة العربية', sub: 'مادة أساسية · في المجموع' },
+  { id: 'english', name: 'اللغة الأجنبية الأولى', sub: 'مادة أساسية · في المجموع' },
+  { id: 'history', name: 'التاريخ المصري', sub: 'مادة أساسية · في المجموع' }
+];
+const ELECTIVE_SUBJECT = { 'فيزياء': 'physics', 'كيمياء': 'chem', 'إدارة أعمال': 'biz', 'رياضيات': 'math', 'برمجة': 'prog', 'علم النفس': 'psych', 'محاسبة': 'acct', 'فرنساوي': 'fr', 'لغة أجنبية ثانية': 'fr' };
 const icon = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
 const en = s => String(s).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const pad = n => String(n).padStart(2, '0');
+const __bkCss = `
+<style>
+html,body{overflow-x:hidden}
+.chat,.chat *{max-width:100%}
+.pdfbtns{flex-wrap:wrap;overflow:hidden}
+.pdfbtns .btn{flex:0 0 auto;white-space:nowrap}
+.dial{display:flex;gap:6px;justify-content:flex-start;align-items:center;padding:6px 2px}
+.dial button{font:inherit;font-size:12.5px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mut);cursor:pointer;transition:.15s}
+.dial button.on{background:var(--gold);color:var(--gold-ink);border-color:var(--gold);font-weight:600}
+.mbtn{display:inline-flex;align-items:center;gap:6px;margin:10px 0 0;padding:8px 16px;font-size:13px;border:1px solid var(--gold);color:var(--gold);background:transparent;border-radius:999px;cursor:pointer}
+.mbtn:active{transform:scale(.97)}
+.msg.a .body{padding:4px 12px 6px}
+.msg .body h2{font-size:17px;line-height:1.8;margin:10px 0 8px;padding-top:2px;overflow:visible}
+.msg .body p{margin:0 0 8px}
+.pdfbtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;margin-top:10px}
+.pdfbtns .btn{width:100%;min-width:0;justify-content:center;white-space:normal;text-align:center}
+.pdfbtns .btn:only-child{grid-column:1/-1}
+
+</style>`;
+try { if (!document.getElementById('bk-css')) { const d = document.createElement('div'); d.id = 'bk-css'; d.innerHTML = __bkCss; document.head.append(...d.childNodes); } } catch (e) {}
+const dialect = () => localStorage.getItem('bk:dialect') || 'ammiya';
 
 function chrome(inner, opts = {}) {
   const t = S.track ? TRACKS[S.track] : null;
@@ -97,11 +122,11 @@ function chrome(inner, opts = {}) {
       <button class="icon-btn" id="th" aria-label="الوضع الليلي والنهاري"></button>
     </header>
     ${inner}
-    ${opts.bare ? '' : `<footer class="foot">بكالوريا · للصف الثاني الثانوي</footer>`}
+    ${opts.bare ? '' : `<footer class="foot">بكالوريا · تانية بكالوريا</footer>`}
   </div>
   <div class="dr-scrim" id="ds"></div>
   <aside class="drawer" id="dr" aria-hidden="true">
-    <div class="dr-h"><img class="drl" src="/icons/icon-96.png" alt="بكالوريا" width="38" height="38"><div><b>بكالوريا</b><span>الصف الثاني الثانوي</span></div></div>
+    <div class="dr-h"><img class="drl" src="/icons/icon-96.png" alt="بكالوريا" width="38" height="38"><div><b>بكالوريا</b><span>تانية بكالوريا</span></div></div>
     <nav>
       <a href="#/" class="${cur === '' ? 'on' : ''}">الشات${icon(ICONS.chat)}</a>
       <a href="#/subjects" class="${['subjects', 'subject', 'lesson'].includes(cur) ? 'on' : ''}">المواد والدروس${icon(ICONS.book)}</a>
@@ -113,7 +138,8 @@ function chrome(inner, opts = {}) {
     <div class="dr-ch" id="drCh"></div>
     <div class="dr-sep"></div>
     <button class="dr-row" id="th2">الوضع الليلي<i class="sw" id="sw"><b></b></i></button>
-    <div class="dr-foot">سلسلة الدراسة: <b>${ar(streakN())}</b> ${streakN() === 1 ? "يوم" : "أيام"}<br>بكالوريا · للصف الثاني الثانوي</div>
+    <button class="dr-row" id="clr">امسح الكاش<span id="csz" style="margin-inline-start:auto;font-size:12px;opacity:.6"></span></button>
+    <div class="dr-foot">سلسلة الدراسة: <b>${ar(streakN())}</b> ${streakN() === 1 ? "يوم" : "أيام"}<br>بكالوريا · تانية بكالوريا</div>
   </aside>`;
   const th = $('#th');
   const paintTh = () => { const dark = document.documentElement.dataset.theme !== 'light';
@@ -121,6 +147,9 @@ function chrome(inner, opts = {}) {
       : '<svg viewBox="0 0 24 24"><path d="M20 14.5A8.2 8.2 0 019.5 4 8.5 8.5 0 1020 14.5z" fill="currentColor"/></svg>'; };
   paintTh();
   th.onclick = () => { const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'; localStorage.setItem('bk:theme', next); applyTheme(next); paintTh(); };
+  const clrB = $('#clr'), cszB = $('#csz');
+  if (cszB) { cszB.textContent = window.__bkCacheLabel || ''; try { navigator.serviceWorker.controller && navigator.serviceWorker.controller.postMessage({ type: 'stats' }); } catch (e) { } }
+  if (clrB) clrB.onclick = () => { try { navigator.serviceWorker.controller && navigator.serviceWorker.controller.postMessage({ type: 'clear' }); } catch (e) { } };
   const dr = $('#dr'), ds = $('#ds');
   const openDr = o => { dr.classList.toggle('on', o); ds.classList.toggle('on', o); dr.setAttribute('aria-hidden', o ? 'false' : 'true'); };
   $('#menu').onclick = () => { try { window.__paintChats && window.__paintChats(); } catch { } openDr(true); };
@@ -179,10 +208,32 @@ const dayLabel = ts => {
 const chromeRefresh = () => { try { route(); } catch { } };
 const toast = t => { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 2600); };
 
+
+if ('serviceWorker' in navigator) {
+  try {
+    window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => { }); });
+    navigator.serviceWorker.addEventListener('message', ev => {
+      const d = ev.data || {};
+      if (d.type === 'stats') {
+        const b = Number(d.bytes || 0), n = Number(d.n || 0);
+        window.__bkCacheLabel = n ? (b > 1048576 ? (b / 1048576).toFixed(1) + ' ميجا' : Math.round(b / 1024) + ' كيلو') : 'فاضي';
+        const el = document.getElementById('csz'); if (el) el.textContent = window.__bkCacheLabel;
+      } else if (d.type === 'cleared') {
+        window.__bkCacheLabel = 'فاضي';
+        const el = document.getElementById('csz'); if (el) el.textContent = 'فاضي';
+        try { toast('اتمسح الكاش'); } catch (e) { }
+      }
+    });
+  } catch (e) { }
+}
+try {
+  addEventListener('offline', () => { try { toast('انت أوفلاين — الدروس اللي فتحتها شغالة'); } catch (e) { } });
+  addEventListener('online', () => { try { toast('رجع النت'); } catch (e) { } });
+} catch (e) { }
 /* ---------------- screens ---------------- */
 function viewTrack() {
   chrome(`<section class="hero">
-    <div class="kicker"><span></span>منهج البكالوريا · الصف الثاني الثانوي<span></span></div>
+    <div class="kicker"><span></span>منهج البكالوريا · تانية بكالوريا<span></span></div>
     <h1>ذاكر <em>بذكاء</em>،<br>من صفحات كتابك.</h1>
     <p>اختار شعبتك، افتح الدرس، واسأل. الإجابة بتطلع من صفحات كتابك نفسه.</p>
   </section>
@@ -204,15 +255,32 @@ function viewElective() {
   app.querySelectorAll('[data-e]').forEach(b => b.onclick = () => { S.elective = b.dataset.e; localStorage.setItem('bk:elective', S.elective); location.hash = '#/subjects'; });
 }
 const hasContent = sid => { const s = S.cur.subjects[sid]; return !!s && s.books.some(b => b.units.some(u => u.lessons.some(l => l.available))); };
-function viewSubjects() {
-  const subs = Object.values(S.cur.subjects).filter(s => hasContent(s.id));
+function viewSubjects(all) {
+  const t = S.track ? TRACKS[S.track] : null;
   const ic = icon('<path d="M5 3h11a3 3 0 013 3v15H8a3 3 0 01-3-3zM8 7h8M8 11h8" stroke="currentColor" stroke-width="2" fill="none"/>');
   const n = s => s.books.reduce((a, b) => a + b.units.reduce((m, u) => m + u.lessons.filter(l => l.available).length, 0), 0);
+  const card = (s, label, sub) => `<a class="sub on" href="#/subject/${s.id}"><span class="state">${ar(n(s))} درس</span><span class="sub-ic">${ic}</span><b>${esc(label || s.title)}</b><small>${esc(sub || (label ? s.title : (s.sub || '')))}</small><span class="arrow">←</span></a>`;
+  const core = COMMON.map(c => ({ c, s: S.cur.subjects[c.id] })).filter(x => x.s && hasContent(x.c.id));
+  const elecId = t && S.elective ? ELECTIVE_SUBJECT[S.elective] : null;
+  const elecS = elecId && S.cur.subjects[elecId] && hasContent(elecId) ? S.cur.subjects[elecId] : null;
+  if (all) {
+    const subs = Object.values(S.cur.subjects).filter(s => hasContent(s.id));
+    return chrome(`<a class="back" href="#/subjects">→ رجوع لموادك</a>
+    <section class="hero sm"><div class="kicker"><span></span>كل المنهج<span></span></div><h1>كل <em>المواد</em></h1>
+    <p>تصفح لكل مواد تانية بكالوريا — الشات بيرد في أي مادة من غير ما تختار.</p></section>
+    <div class="subs">${subs.map(s => card(s)).join('')}</div>`);
+  }
+  const electBlock = elecS
+    ? `<div class="subs">${card(elecS, S.elective, S.elective + ' · مادة تخصصية')}</div>`
+    : `<a class="back" href="#/elective">→ اختار مادتك التخصصية</a>`;
   chrome(`<a class="back" href="#/">→ رجوع للشات</a>
-  <section class="hero sm"><div class="kicker"><span></span>مكتبتك<span></span></div><h1>المواد <em>والدروس</em></h1>
-  <p>اختيارية خالص — تقدر تسأل في الشات من غير ما تختار حاجة.</p></section>
-  <div class="subs">${subs.map(s => `<a class="sub on" href="#/subject/${s.id}"><span class="state">${ar(n(s))} درس</span><span class="sub-ic">${ic}</span><b>${esc(s.title)}</b><small>${esc(s.sub || '')}</small><span class="arrow">←</span></a>`).join('')}</div>
-  <p class="note">كل الدروس اللي مفتوحة هنا متجرّبة وشغالة.</p>`);
+  <section class="hero sm"><div class="kicker"><span></span>${t ? 'شعبة ' + esc(t.name) : 'منهج تانية بكالوريا'}<span></span></div><h1>موادك <em>ودروسك</em></h1>
+  <p>${t ? 'موادك ظاهرة على حسب شعبتك: ٣ مواد أساسية في المجموع، ومادة تخصصية واحدة.' : 'اختار شعبتك الأول عشان نعرض موادك.'}</p></section>
+  <div class="sect"><h2>المواد الأساسية</h2><span class="sect-note">في المجموع</span></div>
+  <div class="subs">${core.map(x => card(x.s, x.c.name, x.c.sub)).join('')}</div>
+  <div class="sect"><h2>مادتك التخصصية</h2><span class="sect-note">واحدة بس</span></div>
+  ${electBlock}
+  <p class="note"><a href="#/subjects/all">تصفح كل مواد المنهج ←</a></p>`);
 }
 function viewSubject(subjectId, bookId) {
   const sid = S.cur.subjects[subjectId] ? subjectId : S.subject;
@@ -223,7 +291,7 @@ function viewSubject(subjectId, bookId) {
   <section class="hero sm"><div class="kicker"><span></span>${book.subtitle || sub.title}<span></span></div><h1>${sub.title}</h1></section>
   ${sub.books.length > 1 ? `<div class="seg">${sub.books.map(b => `<a class="${b.id === book.id ? 'on' : ''}" href="#/subject/${sid}/${b.id}">${b.title}</a>`).join('')}</div>` : ''}
   <div class="units">${book.units.map((u, i) => `<div class="unit">
-    <div class="unit-h"><span class="med">${ar(i + 1)}</span><div><h3>${u.title}${u.name ? ' · ' + u.name : ''}</h3><small>${ar(u.lessons.length)} ${u.lessons.length > 2 ? 'دروس' : 'درسان'}</small></div></div>
+    <div class="unit-h"><span class="med">${ar(i + 1)}</span><div><h3>${u.title}${u.name ? ' · ' + u.name : ''}</h3><small>${u.lessons.length === 1 ? 'درس واحد' : u.lessons.length === 2 ? 'درسان' : ar(u.lessons.length) + ' دروس'}</small></div></div>
     <ul class="lessons">${u.lessons.map(l => l.available
       ? `<li><a class="ls on" href="#/lesson/${l.id}"><span class="ls-t">${esc(l.title)}</span>${l.kind ? `<span class="ls-k">${l.kind}</span>` : ''}<span class="ls-go">افتح ←</span></a></li>`
       : `<li><div class="ls"><span class="ls-t">${esc(l.title)}</span>${l.kind ? `<span class="ls-k">${l.kind}</span>` : ''}<span class="ls-go">قريبًا</span></div></li>`).join('')}</ul>
@@ -461,6 +529,7 @@ function viewChat(cid) {
   chrome(`<div class="chatwrap">
       <div class="ctxbar" id="ctxbar">${l ? `<span class="ctxpill">السياق: ${esc(l.title)}<button id="ctxx" aria-label="شيل السياق">×</button></span>` : `<span class="ctxpill soft">شات مفتوح · اسأل في أي مادة</span>`}</div>
       <div class="chat" id="chat"><div class="welcome"><div class="wmark">ب</div><h2>مساعد بكالوريا</h2><p>اسأل في أي مادة: عربي، إنجليزي، رياضة، فيزياء، كيمياء، تاريخ… والإجابة تيجي على طول.</p><p class="wsub">ارفع صورة من كتابك لو حبيت، وحوّل أي إجابة لملف PDF من زرار «حفظ PDF».</p></div></div>
+      <div class="dial" id="dial"><button type="button" data-d="ammiya" class="${dialect() === 'ammiya' ? 'on' : ''}">عامية</button><button type="button" data-d="fusha" class="${dialect() === 'fusha' ? 'on' : ''}">فصحى</button></div>
       <form class="compose" id="f"><button type="button" class="attach" id="bUp" aria-label="صوّر أو ارفع ملف"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button><textarea id="in" placeholder="اسأل في أي مادة…" rows="1"></textarea><button class="send" aria-label="إرسال"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>
     </div>`, { bare: true, full: true, pill: l ? l.title : 'بكالوريا' });
 
@@ -504,7 +573,7 @@ function viewChat(cid) {
     const t = typing();
     if (!l && EXAM_INTENT.test(q)) {
       try {
-        const j = await api('/api/exam', { topic: q });
+        const j = await api('/api/exam', { topic: q, history: hist, ctx: (lastQA ? lastQA.a : '') });
         const url = location.origin + j.path;
         const line = `${ar(j.count)} أسئلة${j.subject ? ' في ' + j.subject : ''}${j.title ? ' · ' + j.title : ''}. افتحه، حلّه، وشوف نتيجتك في الآخر، وتقدر تبعته لأي حد.`;
         conv.items.push({ r: 'a', t: line, k: 'exam', href: j.path }); keep();
@@ -517,18 +586,27 @@ function viewChat(cid) {
         t.innerHTML = bubble(`<h2>امتحان جاهز</h2><p>${ar(j.count)} أسئلة من درس «${esc(l.title)}». افتحه من اللينك ده، وحلّه، وهتلاقي نتيجتك في الآخر، وتقدر تبعته لأي حد.</p><div class="pdfbtns"><a class="btn gold" href="${j.path}">افتح الامتحان</a><button class="btn ghost" data-copy="${url}">انسخ الرابط</button></div>`);
       } catch (e) { t.innerHTML = bubble(plain(e)); }
     } else if (PDF_INTENT.test(q)) {
-      if (l) {
-        try { const blob = await buildLessonPdfText(l.id); t.innerHTML = bubble(pdfCardHtml(l.title, keepFile(blob, l.title + '.pdf'), blob.size)); }
-        catch (e) { t.innerHTML = bubble(plain(e)); }
-      } else if (lastQA) {
-        await makeChatPdf(t, lastQA.q, lastQA.a);
-      } else {
-        t.innerHTML = bubble(`<h2>محتاج سؤال الأول</h2><p>اسألني أي سؤال، وبعد ما أجاوبك اضغط «حفظ PDF» تحت الإجابة وهعملك ملف مرتب بمقاس A4.</p>`);
-      }
+      const CHATPDF = /(المحادث|الشات|الاجاب|الإجاب|اللي فوق|الرد ده|الرد دا|الرد دي)/;
+      try {
+        let rs = l ? { lessonId: l.id } : await api('/api/resolve', { message: q, history: hist.slice(-4) });
+        if (rs.lessonId) {
+          t.innerHTML = bubble('<span class="typing"><i></i><i></i><i></i></span>');
+          const fl = findLesson(rs.lessonId);
+          const blob = await buildLessonPdfText(rs.lessonId);
+          t.innerHTML = bubble(pdfCardHtml('ملخص: ' + (fl ? fl.l.title : ''), keepFile(blob, (fl ? fl.l.title : 'درس') + '.pdf'), blob.size));
+        } else if (rs.ask || rs.lessons) {
+          const opts = rs.ask ? rs.options : rs.lessons.map(x => x.title);
+          t.innerHTML = bubble(`<p>تقصد أنهي واحد؟ ${opts.map(esc).join(' · ')}</p><p>اكتب اسم الدرس أو المادة ورقم الدرس وهعملك ملفه.</p>`);
+        } else if (lastQA && CHATPDF.test(q)) {
+          await makeChatPdf(t, lastQA.q, lastQA.a);
+        } else {
+          t.innerHTML = bubble(`<p>مفهمتش أنهي درس تقصد. اكتب اسم الدرس أو المادة ورقم الدرس (مثلًا «ملف PDF للدرس الثاني برمجة»). ولو عايز ملف من المحادثة نفسها اكتب «ملف من المحادثة».</p>`);
+        }
+      } catch (e) { t.innerHTML = bubble(plain(e)); }
     } else {
       hist.push({ role: 'user', text: q });
       try {
-        const body = { message: q, history: hist.slice(0, -1), extra }; if (l) body.lessonId = l.id;
+        const body = { message: q, history: hist.slice(0, -1), extra, dialect: dialect(), subject: (S.subject || localStorage.getItem('bk:subject') || '') }; if (l) body.lessonId = l.id;
         const j = await api('/api/chat', body);
         hist.push({ role: 'assistant', text: j.text }); lastQA = { q, a: j.text };
         conv.items.push({ r: 'a', t: j.text }); keep();
@@ -538,6 +616,8 @@ function viewChat(cid) {
     }
     busy = false; chat.scrollTop = chat.scrollHeight;
   };
+  const dl = $('#dial');
+  if (dl) dl.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { localStorage.setItem('bk:dialect', b.dataset.d); dl.querySelectorAll('[data-d]').forEach(x => x.classList.toggle('on', x === b)); toast(b.dataset.d === 'fusha' ? 'هرد عليك بالفصحى' : 'هرد عليك بالعامية'); });
   $('#f').onsubmit = e => { e.preventDefault(); const q = $('#in').value.trim(); if (q.length < 2) return; $('#in').value = ''; ask(q); };
   $('#in').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#f').requestSubmit(); } };
   chat.addEventListener('click', e => {
@@ -569,22 +649,25 @@ function viewLesson(id) {
       <div class="upth" id="upTh"></div>
     </section>
     <section class="pane cp" id="cp">
-      <div class="acts"><button class="btn gold" id="bEx">${icon(ICONS.spark)}<span>اشرح</span></button><button class="btn gold-o" id="bQ">${icon(ICONS.list)}<span>أسئلة</span></button><button class="btn ghost" id="bXm">${icon(ICONS.timer)}<span>امتحان</span></button><button class="btn ghost" id="bDl">${icon(ICONS.dl)}<span>ملف</span></button></div>
+      <div class="acts" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;overflow:visible"><button class="btn gold" id="bEx">${icon(ICONS.spark)}<span>اشرح</span></button><button class="btn gold-o" id="bSum">${icon(ICONS.list)}<span>ملخص</span></button><button class="btn gold-o" id="bMap">${icon(ICONS.path)}<span>خريطة ذهنية</span></button><button class="btn ghost" id="bQ">${icon(ICONS.list)}<span>أسئلة</span></button><button class="btn ghost" id="bXm">${icon(ICONS.timer)}<span>امتحان</span></button><button class="btn ghost" id="bDl">${icon(ICONS.dl)}<span>ملف</span></button></div>
       <div class="chat" id="chat"><div class="empty-hint">اسأل عن أي حاجة في الدرس،<br>أو ابدأ بـ<b>اشرح</b> عشان تاخد الشرح كامل.</div></div>
       <form class="compose" id="f"><textarea id="in" placeholder="اكتب سؤالك عن الدرس…" rows="1"></textarea><button class="send" aria-label="إرسال"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>
     </section>
   </div>`, { full: true });
   const img = $('#pi'), pn = $('#pn'), th = $('#thumbs'), chat = $('#chat');
-  th.innerHTML = l.pages.map((p, i) => `<img src="${p}" data-i="${i}" loading="lazy" alt="">`).join('');
+  th.innerHTML = l.pages.map((p, i) => `<img data-src="${p}" data-i="${i}" loading="lazy" alt="">`).join('');
+  const loadTh = i => { const t = th.children[i]; if (t && !t.src) t.src = t.dataset.src; };
   const show = i => {
     page = Math.max(0, Math.min(l.pages.length - 1, i)); img.src = l.pages[page];
     pn.innerHTML = `${ar(page + 1)} من ${ar(l.pages.length)}`;
     $('#pv').disabled = page === 0; $('#nx').disabled = page === l.pages.length - 1;
+    [page - 2, page - 1, page, page + 1, page + 2].forEach(k => { if (k >= 0 && k < l.pages.length) loadTh(k); });
     th.querySelectorAll('img').forEach((t, k) => t.classList.toggle('on', k === page));
     th.children[page]?.scrollIntoView({ inline: 'center', block: 'nearest' });
   };
   $('#nx').onclick = () => show(page + 1); $('#pv').onclick = () => show(page - 1);
   th.onclick = e => { if (e.target.dataset.i) show(+e.target.dataset.i); };
+  th.addEventListener('scroll', () => { const r = th.getBoundingClientRect(); for (const t of th.children) { const b = t.getBoundingClientRect(); if (b.right > r.left - 240 && b.left < r.right + 240) loadTh(+t.dataset.i); } }, { passive: true });
   img.onclick = () => { const z = document.createElement('div'); z.className = 'zoom'; z.innerHTML = `<img src="${img.src}">`; z.onclick = () => z.remove(); document.body.append(z); };
 
   mountUpload(() => extra, t => { extra = t; },
@@ -624,6 +707,37 @@ function viewLesson(id) {
   $('#f').onsubmit = e => { e.preventDefault(); const q = $('#in').value.trim(); if (q.length < 2) return; $('#in').value = ''; ask(q); };
   $('#in').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#f').requestSubmit(); } };
   $('#bEx').onclick = () => run('اشرح الدرس', '/api/explain', { extra }, j => { cache(id, 'ex', j.text); return md(j.text); });
+  const sumHTML = j => {
+    const sm = j.summary || {}, mp = j.map || {};
+    const li = a => a.map(x => `<li>${esc(x)}</li>`).join('');
+    const terms = (sm.terms || []).map(t => `<div class="tm" style="margin:8px 0;padding:8px 10px;border-radius:10px;background:rgba(0,0,0,.03)"><b style="display:block;margin-bottom:3px">${esc(t.t)}</b><span>${esc(t.d)}</span></div>`).join('');
+    const laws = (sm.laws || []).map(x => `<span class="law" style="display:block;margin:6px 0;padding:8px 10px;border-radius:10px;background:rgba(176,132,32,.10);font-weight:600">${esc(x)}</span>`).join('');
+    const dates = (sm.dates || []).map(x => `<div class="tm" style="margin:6px 0"><b>${esc(x.d)}</b> — <span>${esc(x.e)}</span></div>`).join('');
+    return `<h2>${esc(j.title || '')}</h2>
+      ${(sm.points || []).length ? `<h3>أهم النقاط</h3><ul>${li(sm.points)}</ul>` : ''}
+      ${terms ? `<h3>مصطلحات وتعريفات</h3>${terms}` : ''}
+      ${laws ? `<h3>قوانين وقواعد</h3><div class="laws">${laws}</div>` : ''}
+      ${dates ? `<h3>تواريخ</h3>${dates}` : ''}
+      <div class="src">${esc(j.source || '')}</div>`;
+  };
+  const mapHTML = j => {
+    const mp = j.map || {};
+    const br = (mp.branches || []).map(b => `<div class="mm-b" style="margin:8px 0;padding:10px 12px;border-radius:12px;border-right:4px solid #b08420;background:rgba(176,132,32,.06)"><b style="display:block;margin-bottom:6px">${esc(b.name)}</b>${(b.items || []).map(i => `<span style="display:block;margin:3px 0;opacity:.9">• ${esc(i)}</span>`).join('')}</div>`).join('');
+    return `<h2>خريطة ذهنية: ${esc(mp.root || '')}</h2><div class="mm"><div class="mm-root" style="margin:10px auto;padding:10px 14px;border-radius:14px;background:#b08420;color:#fff;text-align:center;font-weight:700">${esc(mp.root || '')}</div><div class="mm-row">${br}</div></div><div class="src">${esc(j.source || '')}</div>`;
+  };
+  const sumFetch = () => api('/api/summary', { lessonId: id });
+  $('#bSum').onclick = async () => {
+    const t = add('a', bubble('<span class="typing"><i></i><i></i><i></i></span>'));
+    try { const j = await sumFetch(); t.querySelector('.body').innerHTML = sumHTML(j); }
+    catch (e) { t.querySelector('.body').innerHTML = plain(e); }
+    chat.scrollTop = chat.scrollHeight;
+  };
+  $('#bMap').onclick = async () => {
+    const t = add('a', bubble('<span class="typing"><i></i><i></i><i></i></span>'));
+    try { const j = await sumFetch(); t.querySelector('.body').innerHTML = mapHTML(j); }
+    catch (e) { t.querySelector('.body').innerHTML = plain(e); }
+    chat.scrollTop = chat.scrollHeight;
+  };
   $('#bQ').onclick = () => run('اعملي أسئلة من الدرس', '/api/questions', { extra }, j => { cache(id, 'q', j.questions); return quizHTML(j.questions); });
   $('#bXm').onclick = () => location.hash = '#/exam/' + id;
   $('#bDl').onclick = async () => { const btn = $('#bDl'); if (btn.disabled) return; btn.disabled = true; const old = btn.innerHTML; btn.innerHTML = '<span>بيتجهز…</span>'; try { if (lastExport === 'exam') await deliverExamPdf(id); else await deliverPdf(id); } finally { btn.innerHTML = old; btn.disabled = false; } };
@@ -748,7 +862,7 @@ function docHTML(id, kind = 'lesson') {
     <div class="cv-top"><span class="cv-m">ب</span><span class="cv-name">بكالوريا</span><span class="cv-tag">${kind === 'exam' ? 'امتحان' : 'ملخص'}</span></div>
     <h1>${esc(l.title)}</h1>
     <div class="cv-meta">اللغة العربية · ${u.title}${u.name ? ' · ' + u.name : ''}</div>
-    <div class="cv-meta2">الصف الثاني الثانوي · بكالوريا</div>
+    <div class="cv-meta2">تانية بكالوريا · بكالوريا</div>
     <div class="cv-rule"></div>
   </div>`;
   const qsHtml = qs.map((q, i) => `<div class="qq"><b>${ar(i + 1)}. ${esc(q.q)}</b>${q.choices ? '<div class="ch">' + q.choices.map((c, k) => `<div>${L[k]}) ${esc(c)}</div>`).join('') + '</div>' : '<div class="dots">………………………………………………………</div>'}</div>`).join('');
@@ -804,7 +918,7 @@ function chatDocHTML(q, a) {
   const cover = `<div class="cv">
     <div class="cv-top"><span class="cv-m">ب</span><span class="cv-name">بكالوريا</span><span class="cv-tag">ملخص</span></div>
     <h1>${esc(title)}</h1>
-    <div class="cv-meta">مساعد بكالوريا · الصف الثاني الثانوي</div>
+    <div class="cv-meta">مساعد بكالوريا · تانية بكالوريا</div>
     <div class="cv-meta2">${arDate()}</div>
     <div class="cv-rule"></div>
   </div>`;
@@ -1006,7 +1120,7 @@ async function buildChatPdfText(q, a) {
   st.y += 6;
   pdfText(pdf, st, String(q).replace(/\s+/g, ' ').trim().slice(0, 90), { size: 21, bold: true, color: '#0E0F11', gap: 1.7 });
   st.y += 2;
-  pdfText(pdf, st, 'مساعد بكالوريا · الصف الثاني الثانوي · البكالوريا المصرية', { size: 9.5, color: '#8C8D92', gap: 1.9 });
+  pdfText(pdf, st, 'مساعد بكالوريا · تانية بكالوريا · البكالوريا المصرية', { size: 9.5, color: '#8C8D92', gap: 1.9 });
   st.y += 14;
   pdfHead(pdf, st, 'السؤال');
   pdfText(pdf, st, q, { size: 12.4 }); st.y += 12;
@@ -1017,8 +1131,15 @@ async function buildChatPdfText(q, a) {
 }
 async function buildLessonPdfText(id, kind) {
   const f = findLesson(id); if (!f) throw new Error('حاول تاني بعد شوية.');
-  await ensureLessonText(id);
-  const { u, l } = f; const ex = cached(id, 'ex') || '', qs = cached(id, 'q') || [];
+  const { u, l } = f;
+  const [sum, qr, exr] = await Promise.all([
+    api('/api/summary', { lessonId: id }),
+    cached(id, 'q') ? Promise.resolve({ questions: cached(id, 'q') }) : api('/api/questions', { lessonId: id }),
+    cached(id, 'ex') ? Promise.resolve({ text: cached(id, 'ex') }) : api('/api/explain', { lessonId: id }).catch(() => ({ text: '' }))
+  ]);
+  const qs = (qr.questions || []).filter(q => q && q.q); if (qr.questions) cache(id, 'q', qr.questions);
+  const ex = String(exr.text || ''); if (ex) cache(id, 'ex', ex);
+  const sm = sum.summary || {};
   const L = 'أبجد'.split('');
   await ensurePdfTools(); await pdfFontsReady();
   const { jsPDF } = window.jspdf;
@@ -1027,26 +1148,40 @@ async function buildLessonPdfText(id, kind) {
   pdfBrand(pdf, st, 'بكالوريا', (kind === 'exam' ? 'امتحان' : 'ملخص') + ' · ' + arDate());
   pdfRule(pdf, st, [217, 183, 117]);
   st.y += 6;
-  pdfText(pdf, st, l.title, { size: 21, bold: true, color: '#0E0F11', gap: 1.7 });
+  pdfText(pdf, st, sum.title || l.title, { size: 21, bold: true, color: '#0E0F11', gap: 1.7 });
   st.y += 2;
-  pdfText(pdf, st, `${f.s.title} · ${u.title}${u.name ? ' · ' + u.name : ''}`, { size: 9.5, color: '#8C8D92' });
+  pdfText(pdf, st, `${f.s.title} · ${u.title}`, { size: 9.5, color: '#8C8D92' });
+  if (sum.source) pdfText(pdf, st, stripSrcPrefix(sum.source), { size: 9.5, color: '#8C8D92' });
   st.y += 14;
-  if (kind === 'exam') { pdfHead(pdf, st, 'أسئلة الامتحان'); }
-  else { pdfHead(pdf, st, 'ملخص الدرس'); pdfBlocks(pdf, st, ex); st.y += 10; pdfHead(pdf, st, 'أسئلة على الدرس'); }
-  qs.forEach((q, i) => {
-    pdfText(pdf, st, `${ar(i + 1)}. ${q.q}`, { size: 12.4, bold: true, color: '#0E0F11' });
-    if (q.choices) q.choices.forEach((c, k) => pdfText(pdf, st, `${L[k]}) ${c}`, { size: 11.6, color: '#3A3B3F', gap: 1.8 }));
-    else pdfText(pdf, st, '…………………………………………', { size: 11.6, color: '#C9C5BB' });
-    st.y += 6;
-  });
-  st.y += 8; pdfHead(pdf, st, 'نموذج الإجابة');
-  qs.forEach((q, i) => {
-    const ans = q.choices ? `${L[+q.answer]}) ${q.choices[+q.answer] || ''}` : stripPages(q.answer || '');
-    pdfText(pdf, st, `${ar(i + 1)}. ${ans}`, { size: 12, color: '#232428' });
-  });
+  const list = arr => arr.forEach(p => pdfText(pdf, st, '• ' + p, { size: 12.2 }));
+  if (kind !== 'exam') {
+    if ((sm.points || []).length) { pdfHead(pdf, st, 'المفاهيم الأساسية'); list(sm.points); st.y += 8; }
+    if ((sm.terms || []).length) { pdfHead(pdf, st, 'المصطلحات'); sm.terms.forEach(t => pdfText(pdf, st, `${t.t}: ${t.d}`, { size: 12.2 })); st.y += 8; }
+    if ((sm.laws || []).length) { pdfHead(pdf, st, 'القوانين والمعادلات والأكواد'); list(sm.laws); st.y += 8; }
+    if ((sm.dates || []).length) { pdfHead(pdf, st, 'التواريخ'); sm.dates.forEach(t => pdfText(pdf, st, `${t.d}: ${t.e}`, { size: 12.2 })); st.y += 8; }
+    if (ex.trim()) { pdfHead(pdf, st, 'شرح وأمثلة'); pdfBlocks(pdf, st, stripPages(ex)); st.y += 8; }
+  }
+  if (qs.length) {
+    pdfHead(pdf, st, kind === 'exam' ? 'أسئلة الامتحان' : 'أسئلة مراجعة بإجاباتها');
+    qs.forEach((q, i) => {
+      pdfText(pdf, st, `${ar(i + 1)}. ${q.q}`, { size: 12.4, bold: true, color: '#0E0F11' });
+      if (q.choices) q.choices.forEach((c, k) => pdfText(pdf, st, `${L[k]}) ${c}`, { size: 11.6, color: '#3A3B3F', gap: 1.8 }));
+      if (kind !== 'exam') {
+        const ans = q.choices ? `${L[+q.answer]}) ${q.choices[+q.answer] || ''}` : stripPages(q.answer || '');
+        pdfText(pdf, st, 'الإجابة: ' + ans, { size: 11.8, bold: true, color: '#7A5A12' });
+        if (q.why) pdfText(pdf, st, stripPages(String(q.why)), { size: 11, color: '#55565B' });
+      }
+      st.y += 6;
+    });
+    if (kind === 'exam') {
+      st.y += 8; pdfHead(pdf, st, 'نموذج الإجابة');
+      qs.forEach((q, i) => pdfText(pdf, st, `${ar(i + 1)}. ${q.choices ? L[+q.answer] + ') ' + (q.choices[+q.answer] || '') : stripPages(q.answer || '')}`, { size: 12, color: '#232428' }));
+    }
+  }
   pdfFooter(pdf, 'بكالوريا', (kind === 'exam' ? 'امتحان' : 'ملخص') + ' من إعداد التطبيق');
   return pdf.output('blob');
 }
+const stripSrcPrefix = s => String(s).replace(/^المصدر:\s*/, 'المصدر: ');
 
 /* ---------------- print ---------------- */
 async function viewPrint(id) {
@@ -1064,11 +1199,12 @@ async function viewPrint(id) {
 }
 
 /* ---------------- المحفوظات ---------------- */
-const LIBSUB = { arabic: 'اللغة العربية', math: 'الرياضيات', physics: 'الفيزياء', chem: 'الكيمياء', biz: 'إدارة الأعمال', history: 'التاريخ الوطني', psych: 'علم النفس', prog: 'البرمجة والذكاء الاصطناعي', english: 'اللغة الإنجليزية', acct: 'المحاسبة', fr: 'الفرنسية', de: 'الألمانية', it: 'الإيطالية', es: 'الإسبانية', zh: 'الصينية' };
+const LIBSUB = { arabic: 'اللغة العربية', math: 'الرياضيات', physics: 'الفيزياء', chem: 'الكيمياء', biz: 'إدارة الأعمال', history: 'التاريخ الوطني', psych: 'علم النفس', prog: 'البرمجة والذكاء الاصطناعي', english: 'اللغة الإنجليزية', acct: 'المحاسبة', lang2: 'اللغة الأجنبية الثانية', fr: 'الفرنسية', de: 'الألمانية', it: 'الإيطالية', es: 'الإسبانية', zh: 'الصينية' };
 async function viewLibrary() {
   chrome(`<section class="hero sm"><div class="kicker"><span></span>مكتبتك<span></span></div><h1>المكتبة</h1><p id="libp">بنحمّل الكتب…</p></section><div id="libl"></div>`);
   let books = [];
   try { const r = await fetch('/data/library.json', { cache: 'no-store' }); books = (await r.json()).books || []; } catch { }
+  try { const r2 = await fetch('/data/extbooks.json', { cache: 'no-store' }); const ex = (await r2.json()).books || []; books = books.concat(ex); } catch { }
   const box = document.getElementById('libl'); if (!box) return;
   document.getElementById('libp').textContent = books.length ? ar(books.length) + ' ملف' : 'المكتبة مش متاحة دلوقتي، جرّب بعد شوية.';
   const g = {}; books.forEach(b => (g[b.subject] = g[b.subject] || []).push(b));
@@ -1125,10 +1261,10 @@ async function route() {
   const opening = firstLoad; firstLoad = false;
   const path = location.pathname.replace(/\/+$/, '');
   if (path.startsWith('/e/')) {
-    if (!S.cur) S.cur = await (await fetch('/data/curriculum.json')).json();
+    if (!S.cur) S.cur = await (await fetch('/vendor/data/curriculum.json')).json();
     return viewExamLink(path.slice(3).replace(/[^a-z0-9]/g, ''));
   }
-  if (!S.cur) S.cur = await (await fetch('/data/curriculum.json')).json();
+  if (!S.cur) S.cur = await (await fetch('/vendor/data/curriculum.json')).json();
   const h = location.hash.replace(/^#/, '') || '/'; const p = h.split('/').filter(Boolean);
   window.scrollTo(0, 0);
   if (!p.length) return viewChat(opening ? 'new' : undefined);
@@ -1138,7 +1274,7 @@ async function route() {
   if (p[0] === 'system') return viewSystem();
   if (p[0] === 'tracks') return viewTrack();
   if (p[0] === 'elective') return viewElective();
-  if (p[0] === 'subjects') return viewSubjects();
+  if (p[0] === 'subjects') return viewSubjects(p[1] === 'all');
   if (p[0] === 'subject') return viewSubject(p[1] || S.subject, p[2]);
   if (p[0] === 'lesson') return viewLesson(p[1]);
   if (p[0] === 'exam') return viewExam(p[1]);
