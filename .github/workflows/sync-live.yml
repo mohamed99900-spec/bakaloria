@@ -38,7 +38,8 @@ jobs:
           save('data/curriculum.json', cur_bytes)
           cur = json.loads(cur_bytes)
           for extra in ['/data/system.json', '/data/library.json', '/data/knowledge.json',
-                        '/data/fr1-subject.json', '/data/eng2-subject.json', '/sw.js']:
+                        '/data/fr1-subject.json', '/data/eng2-subject.json', '/sw.js',
+                        '/app.js', '/app.css', '/index.html', '/manifest.json']:
               try:
                   b, ct = fetch(extra)
                   save(extra, b)
