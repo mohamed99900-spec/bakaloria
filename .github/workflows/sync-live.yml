@@ -3,6 +3,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: sync-live
+  cancel-in-progress: false
 jobs:
   sync:
     runs-on: ubuntu-latest
@@ -11,50 +14,83 @@ jobs:
       - name: Pull live assets from bakaloria.mofarag.workers.dev
         run: |
           python3 - <<'PY'
-          import json, os, pathlib, urllib.request
+          import json, os, pathlib, re, urllib.request, urllib.error
+          from concurrent.futures import ThreadPoolExecutor
           BASE = 'https://bakaloria.mofarag.workers.dev'
           UA = {'User-Agent': 'bakaloria-sync'}
-          def get(path):
-              req = urllib.request.Request(BASE + path, headers=UA)
-              with urllib.request.urlopen(req, timeout=90) as r:
-                  return r.read()
+          def fetch(path, retries=3):
+              last = None
+              for _ in range(retries):
+                  try:
+                      req = urllib.request.Request(BASE + path, headers=UA)
+                      with urllib.request.urlopen(req, timeout=90) as r:
+                          return r.read(), (r.headers.get('content-type') or '')
+                  except Exception as e:
+                      last = e
+              raise last
           def save(path, data):
               p = pathlib.Path(path.lstrip('/'))
               p.parent.mkdir(parents=True, exist_ok=True)
               p.write_bytes(data)
-          cur_bytes = get('/data/curriculum.json')
+          stats = {'saved': 0, 'skip': 0, 'fail': 0}
+          fails = []
+          cur_bytes, _ = fetch('/data/curriculum.json')
           save('data/curriculum.json', cur_bytes)
           cur = json.loads(cur_bytes)
-          for extra in ['/data/system.json', '/data/library.json', '/data/knowledge.json', '/data/fr1-subject.json']:
+          for extra in ['/data/system.json', '/data/library.json', '/data/knowledge.json',
+                        '/data/fr1-subject.json', '/data/eng2-subject.json', '/sw.js']:
               try:
-                  save(extra, get(extra))
+                  b, ct = fetch(extra)
+                  save(extra, b)
               except Exception as e:
                   print('skip', extra, e)
-          books, pages = set(), set()
+          books, maxpage = {}, {}
           for s in cur.get('subjects', {}).values():
               for b in s.get('books', []):
-                  books.add(b.get('id'))
+                  bid = b.get('id')
+                  if not bid:
+                      continue
+                  books[bid] = True
+                  maxpage.setdefault(bid, 0)
                   for u in b.get('units', []):
+                      pgs = []
+                      if u.get('cover'):
+                          pgs.append(u.get('cover'))
                       for l in u.get('lessons', []):
-                          for pg in (l.get('pages') or []):
-                              pages.add(pg)
-          for bid in sorted(x for x in books if x):
+                          pgs.extend(l.get('pages') or [])
+                      for pg in pgs:
+                          m = re.search(r'/pages/([^/]+)/p(\d+)\.jpg', str(pg))
+                          if m:
+                              maxpage[m.group(1)] = max(maxpage.get(m.group(1), 0), int(m.group(2)))
+          jobs = []
+          for bid, mx in sorted(maxpage.items()):
+              for n in range(1, mx + 6):
+                  jobs.append('/pages/%s/p%03d.jpg' % (bid, n))
+          def grab(path):
+              p = pathlib.Path(path.lstrip('/'))
               try:
-                  save('data/text/%s.json' % bid, get('/data/text/%s.json' % bid))
+                  b, ct = fetch(path, retries=2)
               except Exception as e:
-                  print('notext', bid, e)
-          got = 0
-          for pg in sorted(pages):
-              if not isinstance(pg, str) or not pg.startswith('/'):
-                  continue
-              if pathlib.Path(pg.lstrip('/')).exists():
-                  continue
-              try:
-                  save(pg, get(pg))
-                  got += 1
-              except Exception as e:
-                  print('fail', pg, e)
-          print('downloaded pages:', got, 'of', len(pages))
+                  return ('fail', path, str(e)[:80])
+              if 'image' not in ct:
+                  return ('skip', path, ct)
+              if p.exists() and p.stat().st_size == len(b):
+                  return ('same', path, '')
+              save(path, b)
+              return ('saved', path, ct)
+          with ThreadPoolExecutor(max_workers=8) as ex:
+              for kind, path, info in ex.map(grab, jobs):
+                  if kind == 'saved':
+                      stats['saved'] += 1
+                  elif kind == 'fail':
+                      stats['fail'] += 1
+                      fails.append(path)
+                  elif kind == 'skip':
+                      stats['skip'] += 1
+          print('books', len(maxpage), 'probed', len(jobs), stats)
+          print('failures', len(fails), fails[:10])
+          total = sum(1 for _ in pathlib.Path('pages').rglob('*.jpg')) if pathlib.Path('pages').exists() else 0
+          print('pages in repo now:', total)
           PY
       - name: Commit and push
         run: |
@@ -64,6 +100,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "nothing to commit"
           else
-            git commit -m "Sync data and page images from live site"
+            git commit -m "Sync data, service worker and page images from live site"
             git push
           fi
