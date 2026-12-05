@@ -138,7 +138,6 @@ function chrome(inner, opts = {}) {
     <div class="dr-ch" id="drCh"></div>
     <div class="dr-sep"></div>
     <button class="dr-row" id="th2">الوضع الليلي<i class="sw" id="sw"><b></b></i></button>
-    <button class="dr-row" id="clr">امسح الكاش<span id="csz" style="margin-inline-start:auto;font-size:12px;opacity:.6"></span></button>
     <div class="dr-foot">سلسلة الدراسة: <b>${ar(streakN())}</b> ${streakN() === 1 ? "يوم" : "أيام"}<br>بكالوريا · تانية بكالوريا</div>
   </aside>`;
   const th = $('#th');
@@ -147,9 +146,6 @@ function chrome(inner, opts = {}) {
       : '<svg viewBox="0 0 24 24"><path d="M20 14.5A8.2 8.2 0 019.5 4 8.5 8.5 0 1020 14.5z" fill="currentColor"/></svg>'; };
   paintTh();
   th.onclick = () => { const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light'; localStorage.setItem('bk:theme', next); applyTheme(next); paintTh(); };
-  const clrB = $('#clr'), cszB = $('#csz');
-  if (cszB) { cszB.textContent = window.__bkCacheLabel || ''; try { navigator.serviceWorker.controller && navigator.serviceWorker.controller.postMessage({ type: 'stats' }); } catch (e) { } }
-  if (clrB) clrB.onclick = () => { try { navigator.serviceWorker.controller && navigator.serviceWorker.controller.postMessage({ type: 'clear' }); } catch (e) { } };
   const dr = $('#dr'), ds = $('#ds');
   const openDr = o => { dr.classList.toggle('on', o); ds.classList.toggle('on', o); dr.setAttribute('aria-hidden', o ? 'false' : 'true'); };
   $('#menu').onclick = () => { try { window.__paintChats && window.__paintChats(); } catch { } openDr(true); };
@@ -208,28 +204,6 @@ const dayLabel = ts => {
 const chromeRefresh = () => { try { route(); } catch { } };
 const toast = t => { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.append(d); setTimeout(() => d.remove(), 2600); };
 
-
-if ('serviceWorker' in navigator) {
-  try {
-    window.addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => { }); });
-    navigator.serviceWorker.addEventListener('message', ev => {
-      const d = ev.data || {};
-      if (d.type === 'stats') {
-        const b = Number(d.bytes || 0), n = Number(d.n || 0);
-        window.__bkCacheLabel = n ? (b > 1048576 ? (b / 1048576).toFixed(1) + ' ميجا' : Math.round(b / 1024) + ' كيلو') : 'فاضي';
-        const el = document.getElementById('csz'); if (el) el.textContent = window.__bkCacheLabel;
-      } else if (d.type === 'cleared') {
-        window.__bkCacheLabel = 'فاضي';
-        const el = document.getElementById('csz'); if (el) el.textContent = 'فاضي';
-        try { toast('اتمسح الكاش'); } catch (e) { }
-      }
-    });
-  } catch (e) { }
-}
-try {
-  addEventListener('offline', () => { try { toast('انت أوفلاين — الدروس اللي فتحتها شغالة'); } catch (e) { } });
-  addEventListener('online', () => { try { toast('رجع النت'); } catch (e) { } });
-} catch (e) { }
 /* ---------------- screens ---------------- */
 function viewTrack() {
   chrome(`<section class="hero">
@@ -291,7 +265,7 @@ function viewSubject(subjectId, bookId) {
   <section class="hero sm"><div class="kicker"><span></span>${book.subtitle || sub.title}<span></span></div><h1>${sub.title}</h1></section>
   ${sub.books.length > 1 ? `<div class="seg">${sub.books.map(b => `<a class="${b.id === book.id ? 'on' : ''}" href="#/subject/${sid}/${b.id}">${b.title}</a>`).join('')}</div>` : ''}
   <div class="units">${book.units.map((u, i) => `<div class="unit">
-    <div class="unit-h"><span class="med">${ar(i + 1)}</span><div><h3>${u.title}${u.name ? ' · ' + u.name : ''}</h3><small>${u.lessons.length === 1 ? 'درس واحد' : u.lessons.length === 2 ? 'درسان' : ar(u.lessons.length) + ' دروس'}</small></div></div>
+    <div class="unit-h"><span class="med">${ar(i + 1)}</span><div><h3>${u.title}${u.name ? ' · ' + u.name : ''}</h3><small>${ar(u.lessons.length)} ${u.lessons.length > 2 ? 'دروس' : 'درسان'}</small></div></div>
     <ul class="lessons">${u.lessons.map(l => l.available
       ? `<li><a class="ls on" href="#/lesson/${l.id}"><span class="ls-t">${esc(l.title)}</span>${l.kind ? `<span class="ls-k">${l.kind}</span>` : ''}<span class="ls-go">افتح ←</span></a></li>`
       : `<li><div class="ls"><span class="ls-t">${esc(l.title)}</span>${l.kind ? `<span class="ls-k">${l.kind}</span>` : ''}<span class="ls-go">قريبًا</span></div></li>`).join('')}</ul>
@@ -606,7 +580,7 @@ function viewChat(cid) {
     } else {
       hist.push({ role: 'user', text: q });
       try {
-        const body = { message: q, history: hist.slice(0, -1), extra, dialect: dialect(), subject: (S.subject || localStorage.getItem('bk:subject') || '') }; if (l) body.lessonId = l.id;
+        const body = { message: q, history: hist.slice(0, -1), extra, dialect: dialect() }; if (l) body.lessonId = l.id;
         const j = await api('/api/chat', body);
         hist.push({ role: 'assistant', text: j.text }); lastQA = { q, a: j.text };
         conv.items.push({ r: 'a', t: j.text }); keep();
@@ -655,19 +629,16 @@ function viewLesson(id) {
     </section>
   </div>`, { full: true });
   const img = $('#pi'), pn = $('#pn'), th = $('#thumbs'), chat = $('#chat');
-  th.innerHTML = l.pages.map((p, i) => `<img data-src="${p}" data-i="${i}" loading="lazy" alt="">`).join('');
-  const loadTh = i => { const t = th.children[i]; if (t && !t.src) t.src = t.dataset.src; };
+  th.innerHTML = l.pages.map((p, i) => `<img src="${p}" data-i="${i}" loading="lazy" alt="">`).join('');
   const show = i => {
     page = Math.max(0, Math.min(l.pages.length - 1, i)); img.src = l.pages[page];
     pn.innerHTML = `${ar(page + 1)} من ${ar(l.pages.length)}`;
     $('#pv').disabled = page === 0; $('#nx').disabled = page === l.pages.length - 1;
-    [page - 2, page - 1, page, page + 1, page + 2].forEach(k => { if (k >= 0 && k < l.pages.length) loadTh(k); });
     th.querySelectorAll('img').forEach((t, k) => t.classList.toggle('on', k === page));
     th.children[page]?.scrollIntoView({ inline: 'center', block: 'nearest' });
   };
   $('#nx').onclick = () => show(page + 1); $('#pv').onclick = () => show(page - 1);
   th.onclick = e => { if (e.target.dataset.i) show(+e.target.dataset.i); };
-  th.addEventListener('scroll', () => { const r = th.getBoundingClientRect(); for (const t of th.children) { const b = t.getBoundingClientRect(); if (b.right > r.left - 240 && b.left < r.right + 240) loadTh(+t.dataset.i); } }, { passive: true });
   img.onclick = () => { const z = document.createElement('div'); z.className = 'zoom'; z.innerHTML = `<img src="${img.src}">`; z.onclick = () => z.remove(); document.body.append(z); };
 
   mountUpload(() => extra, t => { extra = t; },

@@ -429,3 +429,6 @@ html[data-theme="light"]{--shadow:0 10px 28px rgba(20,20,25,.10);--shadow-soft:0
 .lvl-basic{background:rgba(46,160,67,.15);color:#3fb950}
 .lvl-mid{background:rgba(187,128,9,.15);color:#d4a72c}
 .lvl-advanced{background:rgba(207,74,74,.15);color:#e5534b}
+
+.lnav{display:flex;justify-content:space-between;gap:10px;margin:10px 0 0;font-size:14px}
+.lnav a{max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

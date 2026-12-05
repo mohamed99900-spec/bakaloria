@@ -1,4 +1,4 @@
-const VER = 'bk1';
+const VER = 'bk2';
 const SHELL = VER + '-shell', PAGES = VER + '-pages', DATA = VER + '-data';
 const SHELL_URLS = ['/vendor/app/', '/app.css', '/vendor/app.js', '/manifest.json', '/data/curriculum.json'];
 
