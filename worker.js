@@ -1824,7 +1824,7 @@ var index_default = {
       try {
         const r = await env.ASSETS.fetch(new URL('/index.html', req.url));
         let html = await r.text();
-        html = html.replace(/(src|href)="\/app\.js"/g, '$1="/vendor/app.js?v=c31"');
+        html = html.replace(/(src|href)="\/app\.js"/g, '$1="/vendor/app.js?v=c33"');
         return new Response(html, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache' } });
       } catch {}
       return new Response('Not found', { status: 404 });
@@ -1915,7 +1915,7 @@ var index_default = {
         const r = await env.ASSETS.fetch(new URL('/index.html', req.url));
         let html = await r.text();
         const tag = '<script>try{history.replaceState(null,"","/e/' + eid + '")}catch(e){}</script>';
-        html = html.replace(/(src|href)="\/app\.js"/g, '$1="/vendor/app.js?v=c31"');
+        html = html.replace(/(src|href)="\/app\.js"/g, '$1="/vendor/app.js?v=c33"');
         html = html.indexOf('</head>') >= 0 ? html.replace('</head>', tag + '</head>') : tag + html;
         return new Response(html, { status: 200, headers: {
           'content-type': 'text/html; charset=utf-8',
