@@ -1950,6 +1950,13 @@ var index_default = {
     }
     if (url.pathname === '/app.js') {
       try {
+        const ar = await env.ASSETS.fetch(new URL('/app.js', req.url));
+        if (ar.ok) return new Response(ar.body, { status: 200, headers: {
+          'content-type': 'application/javascript; charset=utf-8',
+          'cache-control': 'no-store'
+        } });
+      } catch {}
+      try {
         const lib = await env.EXAMS.get('vendor:app.js');
         if (lib) return new Response(lib, { status: 200, headers: {
           'content-type': 'application/javascript; charset=utf-8',
