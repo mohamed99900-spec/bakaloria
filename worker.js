@@ -439,7 +439,7 @@ __name(latexLight, "latexLight");
 
 function arNum(n) { return String(n).replace(/[0-9]/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)]); }
 __name(arNum, "arNum");
-var PGFIX = { phys: 0, chem: 0, offhist: 0, psych1: 0, offar: -5, math1: -2, biz: 0, acct1: 0, prog1: -1, eng1: 0, math2: -2, chem2: -5, fr1: -7 };
+var PGFIX = { phys: 0, chem: 0, offhist: 0, psych1: 0, offar: -5, math1: -2, biz: 0, acct1: 0, prog1: -1, eng1: 0, math2: -2, chem2: -5, fr1: -7, eng2: 0 };
 function lessonPageRange(l, bookId) {
   const fix = PGFIX[bookId];
   if (fix === undefined) return "";
@@ -929,7 +929,7 @@ function cleanText(t, marks) {
 }
 __name(cleanText, "cleanText");
 var TRANSCRIPTS = /* @__PURE__ */ new Map();
-var ckey = /* @__PURE__ */ __name((...a) => { if (typeof a[1] === "string" && (a[1].indexOf("fr1-") === 0 || a[1].indexOf("eng1-") === 0)) a[0] = a[0] + "e7"; return "c:" + a.join("|").slice(0, 480); }, "ckey");
+var ckey = /* @__PURE__ */ __name((...a) => { if (typeof a[1] === "string" && (a[1].indexOf("fr1-") === 0 || (a[1].indexOf("eng1-") === 0 || a[1].indexOf("eng2-") === 0))) a[0] = a[0] + "e7"; return "c:" + a.join("|").slice(0, 480); }, "ckey");
 var hs = /* @__PURE__ */ __name((t) => { const s = String(t || ""); let h = 5381; for (let i = 0; i < s.length; i += 7) h = (h * 33 ^ s.charCodeAt(i)) >>> 0; return s.length.toString(36) + "." + h.toString(36); }, "hs");
 var MAX_FILE = 12 * 1024 * 1024;
 var MAX_FILES = 6;
@@ -1063,6 +1063,13 @@ async function frPatch(c, load) {
     if (f && load) {
       const j = JSON.parse(new TextDecoder().decode(await load("/data/fr1-subject.json")));
       if (j && j.books && j.books.length) c.subjects.fr = j;
+    }
+  } catch {}
+  try {
+    const e = c && c.subjects && c.subjects.english;
+    if (e && load) {
+      const j2 = JSON.parse(new TextDecoder().decode(await load("/data/eng2-subject.json")));
+      if (j2 && j2.books && j2.books.length) c.subjects.english = j2;
     }
   } catch {}
   return c;
@@ -1652,7 +1659,7 @@ ${extra}` : "");
   if (url.pathname === "/api/chat") {
     if (q.trim().length < 2) return json({ error: NEUTRAL.unclear }, 400);
     system += "\n\nلو سؤال الطالب مسألة أو تمرين حسابي (رياضيات/فيزياء/كيمياء)، حُلّها خطوة بخطوة كده: «الخطوة ١:» القانون أو المبدأ المستخدم من الدرس، «الخطوة ٢:» التعويض بالأرقام في القانون، «الخطوة ٣:» الناتج بالوحدة، وزوّد خطوات لو المسألة محتاجة. ممنوع تقفز خطوة أو تدّي الناتج من غير التعويض. بعد الخطوات اكتب سطر «النتيجة: ...» فيه الرقم النهائي بالوحدة. لو سؤال الطالب مش مسألة، أجب عادي من غير خطوات.";
-    if (/^(eng1|fr1)-/.test(String(lesson && lesson.id || ""))) system += "\n\nالدرس ده مادة أجنبية (إنجليزي/فرنساوي): أي كلمة أو مصطلح أو جملة أجنبية اشرحها بالعربي المصري البسيط بين قوسين، والمصطلح الأجنبي يفضل زي ما هو. ممنوع تنسخ تعريف إنجليزي أو فرنسي من الكتاب زي ما هو — اترجمه بالعربي في جملة قصيرة.";
+    if (/^(eng1|eng2|fr1)-/.test(String(lesson && lesson.id || ""))) system += "\n\nالدرس ده مادة أجنبية (إنجليزي/فرنساوي): أي كلمة أو مصطلح أو جملة أجنبية اشرحها بالعربي المصري البسيط بين قوسين، والمصطلح الأجنبي يفضل زي ما هو. ممنوع تنسخ تعريف إنجليزي أو فرنسي من الكتاب زي ما هو — اترجمه بالعربي في جملة قصيرة.";
     const hist = (Array.isArray(body.history) ? body.history : []).slice(-6).map((h) => ({ role: h.role === "assistant" ? "assistant" : "user", text: String(h.text || "").slice(0, 1500) }));
     const first = `${ctx}
 الصفحات المرفقة هي الدرس كاملًا بالترتيب.
