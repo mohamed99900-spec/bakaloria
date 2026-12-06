@@ -63,6 +63,13 @@ jobs:
                           m = re.search(r'/pages/([^/]+)/p(\d+)\.jpg', str(pg))
                           if m:
                               maxpage[m.group(1)] = max(maxpage.get(m.group(1), 0), int(m.group(2)))
+          for lid in [l2['id'] for s2 in cur.get('subjects', {}).values() for b2 in s2.get('books', []) for u2 in b2.get('units', []) for l2 in u2.get('lessons', []) if l2.get('available')]:
+              try:
+                  b3, ct3 = fetch('/data/study/%s.json' % lid)
+                  if 'json' in ct3:
+                      save('data/study/%s.json' % lid, b3)
+              except Exception as e:
+                  print('nostudy', lid, e)
           for bid in sorted(books):
               try:
                   b2, ct2 = fetch('/data/text/%s.json' % bid)
