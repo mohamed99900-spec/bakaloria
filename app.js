@@ -296,7 +296,47 @@ function viewSubject(subjectId, bookId) {
       ? `<li><a class="ls on" href="#/lesson/${l.id}"><span class="ls-t">${esc(l.title)}</span>${l.kind ? `<span class="ls-k">${l.kind}</span>` : ''}<span class="ls-go">افتح ←</span></a></li>`
       : `<li><div class="ls"><span class="ls-t">${esc(l.title)}</span>${l.kind ? `<span class="ls-k">${l.kind}</span>` : ''}<span class="ls-go">قريبًا</span></div></li>`).join('')}</ul>
   </div>`).join('')}</div>
+  <div class="offbar"><button class="btn gold-o" id="bOff">نزّل المادة للأوفلاين</button><span class="uphint" id="offInfo"></span></div>
   <p class="note">التقسيم مأخوذ من فهارس الكتب الرسمية نفسها.</p>`);
+  const bOff = $('#bOff'), offInfo = $('#offInfo');
+  if (bOff) {
+    const doneKey = 'bk:off:' + book.id;
+    const prev = localStorage.getItem(doneKey);
+    if (prev) offInfo.textContent = 'متاحة أوفلاين: ' + ar(+prev) + ' درس';
+    bOff.onclick = async () => {
+      const ls = book.units.reduce((a, u) => a.concat(u.lessons.filter(x => x.available)), []);
+      const urls = [];
+      ls.forEach(l => { urls.push('/data/study/' + l.id + '.json'); (l.pages || []).forEach(p => urls.push(p)); });
+      bOff.disabled = true; offInfo.textContent = 'بنزّل… ' + ar(0) + ' من ' + ar(urls.length);
+      const swr = navigator.serviceWorker && navigator.serviceWorker.controller;
+      if (swr) {
+        swr.postMessage({ type: 'prefetch', urls, key: book.id });
+        const onMsg = ev => {
+          const d = ev.data || {};
+          if (d.type !== 'prefetch' || d.key !== book.id) return;
+          offInfo.textContent = 'بنزّل… ' + ar(d.done) + ' من ' + ar(d.total);
+          if (d.done >= d.total || d.finished) {
+            navigator.serviceWorker.removeEventListener('message', onMsg);
+            bOff.disabled = false;
+            offInfo.textContent = 'متاحة أوفلاين: ' + ar(ls.length) + ' درس';
+            localStorage.setItem(doneKey, String(ls.length));
+            toast('المادة بقت متاحة بدون نت');
+          }
+        };
+        navigator.serviceWorker.addEventListener('message', onMsg);
+      } else {
+        let n = 0;
+        const c = await caches.open('bk3-data'), cp = await caches.open('bk3-pages');
+        for (const u of urls) {
+          try { const r = await fetch(u, { cache: 'no-store' }); if (r.ok) await (/\.(jpg|jpeg|png|webp)$/i.test(u) ? cp : c).put(u, r.clone()); } catch (e) { }
+          n++; if (n % 5 === 0) offInfo.textContent = 'بنزّل… ' + ar(n) + ' من ' + ar(urls.length);
+        }
+        bOff.disabled = false; offInfo.textContent = 'متاحة أوفلاين: ' + ar(ls.length) + ' درس';
+        localStorage.setItem(doneKey, String(ls.length));
+        toast('المادة بقت متاحة بدون نت');
+      }
+    };
+  }
 }
 const findLesson = id => { for (const s of Object.values(S.cur.subjects)) for (const b of s.books) for (const u of b.units) for (const l of u.lessons) if (l.id === id) return { s, b, u, l }; };
 const subjOf = () => S.cur.subjects[S.subject] || S.cur.subjects.arabic;
@@ -630,6 +670,15 @@ function viewChat(cid) {
     n => { ask(n > 1 ? 'حل الأسئلة اللي في الملفات دي أو اشرحها بالتفصيل' : 'حل الأسئلة اللي في الصورة دي أو اشرحها بالتفصيل، ولو فيها تمرين جاوب كل فقراته'); });
 }
 
+async function questionsFor(id) {
+  try {
+    const r = await fetch('/data/study/' + id + '.json', { cache: 'force-cache' });
+    if (r.ok) { const j0 = await r.json(); if (Array.isArray(j0.qa) && j0.qa.length >= 4) return j0.qa; }
+  } catch (e0) { }
+  const j = await api('/api/questions', { lessonId: id });
+  return j.questions || [];
+}
+
 /* ---------------- lesson ---------------- */
 function viewLesson(id) {
   const f = findLesson(id); if (!f || !f.l.available) return (location.hash = '#/subject/' + S.subject);
@@ -654,7 +703,7 @@ function viewLesson(id) {
       <div class="upth" id="upTh"></div>
     </section>
     <section class="pane cp" id="cp">
-      <div class="acts" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;overflow:visible"><button class="btn gold" id="bEx">${icon(ICONS.spark)}<span>اشرح</span></button><button class="btn gold-o" id="bSum">${icon(ICONS.list)}<span>ملخص</span></button><button class="btn gold-o" id="bMap">${icon(ICONS.path)}<span>خريطة ذهنية</span></button><button class="btn ghost" id="bQ">${icon(ICONS.list)}<span>أسئلة</span></button><button class="btn ghost" id="bXm">${icon(ICONS.timer)}<span>امتحان</span></button><button class="btn ghost" id="bDl">${icon(ICONS.dl)}<span>ملف</span></button></div>
+      <div class="acts" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;overflow:visible"><button class="btn gold" id="bEx">${icon(ICONS.spark)}<span>اشرح</span></button><button class="btn gold-o" id="bSum">${icon(ICONS.list)}<span>ملخص</span></button><button class="btn gold-o" id="bMap">${icon(ICONS.path)}<span>خريطة ذهنية</span></button><button class="btn ghost" id="bQ">${icon(ICONS.list)}<span>أسئلة</span></button><button class="btn ghost" id="bXm">${icon(ICONS.timer)}<span>امتحان</span></button><button class="btn gold-o" id="bSt">${icon(ICONS.list)}<span>مذاكرة</span></button><button class="btn ghost" id="bDl">${icon(ICONS.dl)}<span>ملف</span></button></div>
       <div class="chat" id="chat"><div class="empty-hint">اسأل عن أي حاجة في الدرس،<br>أو ابدأ بـ<b>اشرح</b> عشان تاخد الشرح كامل.</div></div>
       <form class="compose" id="f"><textarea id="in" placeholder="اكتب سؤالك عن الدرس…" rows="1"></textarea><button class="send" aria-label="إرسال"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>
     </section>
@@ -681,6 +730,48 @@ function viewLesson(id) {
   const add = (cls, html) => { const h = chat.querySelector('.empty-hint'); if (h) h.remove(); const d = document.createElement('div'); d.className = 'msg ' + cls; d.innerHTML = html; chat.append(d); chat.scrollTop = chat.scrollHeight; return d; };
   const typing = () => add('a', '<span class="ava">ب</span><div class="body"><span class="typing"><i></i><i></i><i></i></span></div>');
   const bubble = html => `<span class="ava">ب</span><div class="body">${html}</div>`;
+  const stEsc = x => esc(String(x == null ? '' : x));
+  function studyHTML(r) {
+    const sm = r.summary || {}, mp = r.map || {}, qa = r.qa || [];
+    const out = [];
+    out.push(`<div class="st-h"><b>مذاكرة الدرس</b><small>شغال بدون نت بعد أول فتح</small></div>`);
+    if (r.source) out.push(`<div class="st-src">${stEsc(r.source)}</div>`);
+    if (r.explain) out.push(`<div class="st-sec">${md(r.explain)}</div>`);
+    if (Array.isArray(sm.points) && sm.points.length) {
+      out.push(`<div class="st-t">أهم النقاط</div><ul class="st-ul">${sm.points.map(x => `<li>${stEsc(x)}</li>`).join('')}</ul>`);
+    }
+    if (Array.isArray(sm.terms) && sm.terms.length) {
+      out.push(`<div class="st-t">مصطلحات</div><div class="st-terms">${sm.terms.map(x => `<div class="st-term"><b>${stEsc(x.t)}</b><span>${stEsc(x.d)}</span></div>`).join('')}</div>`);
+    }
+    if (Array.isArray(sm.laws) && sm.laws.length) out.push(`<div class="st-t">قوانين وقواعد</div><ul class="st-ul">${sm.laws.map(x => `<li>${stEsc(x)}</li>`).join('')}</ul>`);
+    if (Array.isArray(sm.dates) && sm.dates.length) out.push(`<div class="st-t">تواريخ</div><ul class="st-ul">${sm.dates.map(x => `<li>${stEsc(x.d)} — ${stEsc(x.e)}</li>`).join('')}</ul>`);
+    if (Array.isArray(mp.branches) && mp.branches.length) {
+      out.push(`<div class="st-t">خريطة ذهنية</div><div class="st-map"><b>${stEsc(mp.root || r.title || '')}</b>${mp.branches.map(b => `<div class="st-br"><span>${stEsc(b.name)}</span><ul>${(b.items || []).map(i => `<li>${stEsc(i)}</li>`).join('')}</ul></div>`).join('')}</div>`);
+    }
+    if (qa.length) {
+      out.push(`<div class="st-t">أسئلة وإجابات (${ar(qa.length)})</div>`);
+      qa.forEach((q, i) => {
+        const ch = Array.isArray(q.choices) && q.choices.length
+          ? `<ol class="st-ch">${q.choices.map((c, k) => `<li class="${k === q.answer ? 'ok' : ''}">${stEsc(c)}${k === q.answer ? ' ✓' : ''}</li>`).join('')}</ol>`
+          : '';
+        out.push(`<details class="st-q"><summary>${ar(i + 1)}. ${stEsc(q.q)}</summary>${ch}${q.why ? `<div class="st-why">${stEsc(q.why)}</div>` : ''}</details>`);
+      });
+    }
+    if (!out.length) out.push('<div class="note">مفيش محتوى للدرس ده.</div>');
+    return out.join('');
+  }
+  $('#bSt').onclick = async () => {
+    add('u', '<div class="body">مذاكرة</div>');
+    const t = typing();
+    try {
+      const res = await fetch('/data/study/' + id + '.json', { cache: 'no-store' });
+      if (!res.ok) throw new Error('missing');
+      const rec = await res.json();
+      t.innerHTML = bubble(studyHTML(rec));
+    } catch (e) {
+      t.innerHTML = bubble('<div class="note">المذاكرة الأوفلاين للدرس ده لسه بتتجهز. جرّب «اشرح» أو «ملخص» دلوقتي.</div>');
+    }
+  };
   async function run(label, path, body, render) {
     if (busy) return; busy = true; app.querySelectorAll('.btn').forEach(x => x.disabled = true);
     if (label) add('u', `<div class="body">${esc(label)}</div>`);
@@ -743,7 +834,22 @@ function viewLesson(id) {
     catch (e) { t.querySelector('.body').innerHTML = plain(e); }
     chat.scrollTop = chat.scrollHeight;
   };
-  $('#bQ').onclick = () => run('اعملي أسئلة من الدرس', '/api/questions', { extra }, j => { cache(id, 'q', j.questions); return quizHTML(j.questions); });
+  $('#bQ').onclick = async () => {
+    if (busy) return;
+    try {
+      const r0 = await fetch('/data/study/' + id + '.json', { cache: 'force-cache' });
+      if (r0.ok) {
+        const j0 = await r0.json();
+        if (Array.isArray(j0.qa) && j0.qa.length >= 4) {
+          add('u', '<div class="body">' + esc('اعملي أسئلة من الدرس') + '</div>');
+          cache(id, 'q', j0.qa);
+          add('a', bubble(quizHTML(j0.qa)));
+          return;
+        }
+      }
+    } catch (e0) { }
+    run('اعملي أسئلة من الدرس', '/api/questions', { extra }, j => { cache(id, 'q', j.questions); return quizHTML(j.questions); });
+  };
   $('#bXm').onclick = () => location.hash = '#/exam/' + id;
   $('#bDl').onclick = async () => { const btn = $('#bDl'); if (btn.disabled) return; btn.disabled = true; const old = btn.innerHTML; btn.innerHTML = '<span>بيتجهز…</span>'; try { if (lastExport === 'exam') await deliverExamPdf(id); else await deliverPdf(id); } finally { btn.innerHTML = old; btn.disabled = false; } };
 
@@ -822,7 +928,7 @@ async function viewExam(id) {
   <div class="exambar"><span class="timer" id="tm">٠٠:٠٠</span><span class="exmeta" id="exm">جاري تجهيز الأسئلة…</span></div>
   <div id="ex"><div class="loading"><i></i><i></i><i></i></div></div>`);
   let qs;
-  try { qs = cached(id, 'q') || (await api('/api/questions', { lessonId: id })).questions; cache(id, 'q', qs); }
+  try { qs = cached(id, 'q') || (await questionsFor(id)); cache(id, 'q', qs); }
   catch (e) { $('#ex').innerHTML = `<p class="note">${plain(e)}</p>`; return; }
   if (!Array.isArray(qs) || !qs.length) { $('#ex').innerHTML = `<p class="note">حاول تاني بعد شوية.</p>`; return; }
   const t0 = Date.now(), tm = $('#tm');
@@ -880,7 +986,7 @@ function docHTML(id, kind = 'lesson') {
 async function ensureLessonText(id) {
   let ex = cached(id, 'ex'), qs = cached(id, 'q');
   if (!ex) { try { ex = (await api('/api/explain', { lessonId: id })).text; } catch (e) { ex = (await api('/api/chat', { lessonId: id, message: 'اشرح الدرس ده' })).text; } cache(id, 'ex', ex); }
-  if (!qs) { qs = (await api('/api/questions', { lessonId: id })).questions; cache(id, 'q', qs); }
+  if (!qs) { qs = (await questionsFor(id)); cache(id, 'q', qs); }
 }
 // The file is the app's own summary of the lesson: cover, summary, questions, model answers.
 async function renderDoc(html, raw) {
@@ -1139,7 +1245,7 @@ async function buildLessonPdfText(id, kind) {
   const { u, l } = f;
   const [sum, qr, exr] = await Promise.all([
     api('/api/summary', { lessonId: id }),
-    cached(id, 'q') ? Promise.resolve({ questions: cached(id, 'q') }) : api('/api/questions', { lessonId: id }),
+    cached(id, 'q') ? Promise.resolve({ questions: cached(id, 'q') }) : questionsFor(id).then(q => ({ questions: q })),
     cached(id, 'ex') ? Promise.resolve({ text: cached(id, 'ex') }) : api('/api/explain', { lessonId: id }).catch(() => ({ text: '' }))
   ]);
   const qs = (qr.questions || []).filter(q => q && q.q); if (qr.questions) cache(id, 'q', qr.questions);
@@ -1196,7 +1302,7 @@ async function viewPrint(id) {
   let ex = cached(id, 'ex'), qs = cached(id, 'q');
   try {
     if (!ex) { try { ex = (await api('/api/explain', { lessonId: id })).text; } catch (e) { ex = (await api('/api/chat', { lessonId: id, message: 'اشرح الدرس ده' })).text; } cache(id, 'ex', ex); }
-    if (!qs) { qs = (await api('/api/questions', { lessonId: id })).questions; cache(id, 'q', qs); }
+    if (!qs) { qs = (await questionsFor(id)); cache(id, 'q', qs); }
   } catch (e) { $('#doc').innerHTML = `<p>${plain(e)}</p>`; return; }
   $('#doc').innerHTML = docHTML(id, 'lesson');
   const pb = $('#pb'); pb.disabled = false; pb.textContent = 'طباعة / حفظ كـ PDF'; pb.onclick = () => print();
