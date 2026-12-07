@@ -737,6 +737,7 @@ function viewLesson(id) {
     out.push(`<div class="st-h"><b>مذاكرة الدرس</b><small>شغال بدون نت بعد أول فتح</small></div>`);
     if (r.source) out.push(`<div class="st-src">${stEsc(r.source)}</div>`);
     if (r.explain) out.push(`<div class="st-sec">${md(r.explain)}</div>`);
+    else if (r.partial) out.push('<div class="note">الشرح المكتوب للدرس ده لسه بيتجهز — استخدم زرار «اشرح» فوق دلوقتي.</div>');
     if (Array.isArray(sm.points) && sm.points.length) {
       out.push(`<div class="st-t">أهم النقاط</div><ul class="st-ul">${sm.points.map(x => `<li>${stEsc(x)}</li>`).join('')}</ul>`);
     }
@@ -757,6 +758,7 @@ function viewLesson(id) {
         out.push(`<details class="st-q"><summary>${ar(i + 1)}. ${stEsc(q.q)}</summary>${ch}${q.why ? `<div class="st-why">${stEsc(q.why)}</div>` : ''}</details>`);
       });
     }
+    if (!r.qa || !r.qa.length) out.push('<div class="note">أسئلة الدرس لسه بتتجهز.</div>');
     if (!out.length) out.push('<div class="note">مفيش محتوى للدرس ده.</div>');
     return out.join('');
   }
