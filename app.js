@@ -759,7 +759,8 @@ function viewLesson(id) {
         const ch = Array.isArray(q.choices) && q.choices.length
           ? `<ol class="st-ch">${q.choices.map((c, k) => `<li class="${k === q.answer ? 'ok' : ''}">${stEsc(c)}${k === q.answer ? ' ✓' : ''}</li>`).join('')}</ol>`
           : '';
-        out.push(`<details class="st-q"><summary>${ar(i + 1)}. ${stEsc(q.q)}</summary>${ch}${q.why ? `<div class="st-why">${stEsc(q.why)}</div>` : ''}</details>`);
+        const openA = (!ch && typeof q.answer === 'string' && q.answer.trim()) ? `<div class="st-why"><b>الإجابة:</b> ${stEsc(q.answer)}</div>` : '';
+        out.push(`<details class="st-q"><summary>${ar(i + 1)}. ${stEsc(q.q)}</summary>${ch}${openA}${q.why ? `<div class="st-why">${stEsc(q.why)}</div>` : ''}</details>`);
       });
     }
     if (!r.qa || !r.qa.length) out.push('<div class="note">أسئلة الدرس لسه بتتجهز.</div>');
