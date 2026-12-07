@@ -1,4 +1,4 @@
-const VER = 'bk3';
+const VER = 'bk4';
 const SHELL = VER + '-shell', PAGES = VER + '-pages', DATA = VER + '-data';
 const SHELL_URLS = ['/vendor/app/', '/app.css', '/vendor/app.js', '/manifest.json', '/data/curriculum.json'];
 
@@ -83,20 +83,27 @@ async function stats() {
 
 async function prefetch(urls, key, src) {
   const cp = await caches.open(PAGES), cd = await caches.open(DATA);
+  const q = urls.slice(), seen = new Set(urls);
   let done = 0;
-  const total = urls.length;
-  for (const u of urls) {
+  while (done < q.length) {
+    const u = q[done];
     try {
       const res = await fetch(new Request(u, { cache: 'no-store' }));
       if (res && res.ok) {
-        const c = /\.(jpg|jpeg|png|webp)$/i.test(u) ? cp : cd;
-        await c.put(u, res.clone());
+        const isImg = /\.(jpg|jpeg|png|webp)$/i.test(u);
+        await (isImg ? cp : cd).put(u, res.clone());
+        if (!isImg && u.indexOf('/data/study/') === 0) {
+          try {
+            const j = await res.clone().json();
+            (j.pages || []).forEach(p => { if (p && !seen.has(p)) { seen.add(p); q.push(p); } });
+          } catch (err) { }
+        }
       }
     } catch (err) { }
     done++;
-    if (done % 5 === 0) { try { src && src.postMessage({ type: 'prefetch', key, done, total }); } catch (err) { } }
+    if (done % 5 === 0) { try { src && src.postMessage({ type: 'prefetch', key, done, total: q.length }); } catch (err) { } }
   }
-  try { src && src.postMessage({ type: 'prefetch', key, done, total, finished: true }); } catch (err) { }
+  try { src && src.postMessage({ type: 'prefetch', key, done, total: q.length, finished: true }); } catch (err) { }
 }
 
 self.addEventListener('message', e => {

@@ -736,6 +736,10 @@ function viewLesson(id) {
     const out = [];
     out.push(`<div class="st-h"><b>مذاكرة الدرس</b><small>شغال بدون نت بعد أول فتح</small></div>`);
     if (r.source) out.push(`<div class="st-src">${stEsc(r.source)}</div>`);
+    if (Array.isArray(r.pages) && r.pages.length) {
+      const pj = stEsc(JSON.stringify(r.pages));
+      out.push(`<div class="st-t">صفحات الكتاب</div><div class="st-pgs" data-pages="${pj}">${r.pages.map((p, i) => `<button class="st-pg" data-pg="${i}"><img src="${stEsc(p)}" loading="lazy" alt="صفحة ${ar(i + 1)}"><span>${ar(i + 1)}</span></button>`).join('')}</div>`);
+    }
     if (r.explain) out.push(`<div class="st-sec">${md(r.explain)}</div>`);
     else if (r.partial) out.push('<div class="note">الشرح المكتوب للدرس ده لسه بيتجهز — استخدم زرار «اشرح» فوق دلوقتي.</div>');
     if (Array.isArray(sm.points) && sm.points.length) {
@@ -762,6 +766,38 @@ function viewLesson(id) {
     if (!out.length) out.push('<div class="note">مفيش محتوى للدرس ده.</div>');
     return out.join('');
   }
+  function openPg(pages, i) {
+    let cur = i, z = 1;
+    const o = document.createElement('div');
+    o.className = 'pgv';
+    o.innerHTML = '<div class="pgv-top"><button class="pgv-x" aria-label="قفل">✕</button><span class="pgv-n"></span><button class="pgv-z">تكبير</button></div><div class="pgv-body"><img class="pgv-i" alt=""></div><div class="pgv-bot"><button class="pgv-p">‹ السابقة</button><button class="pgv-nx">التالية ›</button></div>';
+    document.body.appendChild(o);
+    const img = o.querySelector('.pgv-i'), num = o.querySelector('.pgv-n'), body = o.querySelector('.pgv-body');
+    const bp = o.querySelector('.pgv-p'), bn = o.querySelector('.pgv-nx');
+    const draw = () => {
+      img.src = pages[cur];
+      num.textContent = ar(cur + 1) + ' / ' + ar(pages.length);
+      img.style.width = (z * 100) + '%';
+      bp.disabled = cur === 0; bn.disabled = cur === pages.length - 1;
+      if (z === 1) { body.scrollTop = 0; body.scrollLeft = 0; }
+    };
+    const close = () => { o.remove(); document.documentElement.classList.remove('pgv-lock'); };
+    o.querySelector('.pgv-x').onclick = close;
+    bp.onclick = () => { if (cur > 0) { cur--; draw(); } };
+    bn.onclick = () => { if (cur < pages.length - 1) { cur++; draw(); } };
+    o.querySelector('.pgv-z').onclick = () => { z = z === 1 ? 2.2 : 1; draw(); };
+    img.onclick = () => { z = z === 1 ? 2.2 : 1; draw(); };
+    draw();
+    document.documentElement.classList.add('pgv-lock');
+  }
+  document.addEventListener('click', e => {
+    const b = e.target.closest && e.target.closest('.st-pg');
+    if (!b) return;
+    const w = b.closest('.st-pgs');
+    let pages = [];
+    try { pages = JSON.parse(w.getAttribute('data-pages') || '[]'); } catch (err) { }
+    if (pages.length) openPg(pages, +b.getAttribute('data-pg') || 0);
+  });
   $('#bSt').onclick = async () => {
     add('u', '<div class="body">مذاكرة</div>');
     const t = typing();
@@ -770,6 +806,9 @@ function viewLesson(id) {
       if (!res.ok) throw new Error('missing');
       const rec = await res.json();
       t.innerHTML = bubble(studyHTML(rec));
+      if (Array.isArray(rec.pages) && rec.pages.length && navigator.serviceWorker && navigator.serviceWorker.controller) {
+        navigator.serviceWorker.controller.postMessage({ type: 'prefetch', urls: rec.pages, key: 'pg:' + id });
+      }
     } catch (e) {
       t.innerHTML = bubble('<div class="note">المذاكرة الأوفلاين للدرس ده لسه بتتجهز. جرّب «اشرح» أو «ملخص» دلوقتي.</div>');
     }
