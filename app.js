@@ -507,6 +507,7 @@ function md(t) {
   return out + (ul ? '</ul>' : '');
 }
 async function api(path, body) {
+  try { body = body || {}; body.dev = __bkDev(); body.subj = (typeof S !== 'undefined' && S && S.subject) || ''; } catch (e) {}
   for (let attempt = 0; attempt < 2; attempt++) {
     const ac = new AbortController();
     const tm = setTimeout(() => ac.abort(), attempt === 0 ? 75000 : 45000);
@@ -914,8 +915,8 @@ const LV = { basic: 'أساسي', mid: 'متوسط', advanced: 'متقدم' };
 const lvlChip = q => q.level && LV[q.level] ? `<span class="lvl lvl-${q.level}">${LV[q.level]}</span> ` : '';
 function quizHTML(qs) {
   return `<h2>أسئلة من الدرس</h2>` + qs.map((q, i) => q.type === 'mcq' && Array.isArray(q.choices)
-    ? `<div class="q" data-a="${+q.answer}">${lvlChip(q)}<b>${ar(i + 1)}. ${esc(q.q)}</b><div class="opts">${q.choices.map(c => `<button class="opt">${esc(c)}</button>`).join('')}</div><div class="rev" hidden>الإجابة الصحيحة: ${esc(q.choices[+q.answer] ?? '')}${q.why ? ' — ' + esc(stripPages(q.why)) : ''}</div></div>`
-    : `<div class="q">${lvlChip(q)}<b>${ar(i + 1)}. ${esc(q.q)}</b><div><button class="chip show" style="margin-top:10px">أظهر الإجابة</button><div class="rev" hidden>${esc(stripPages(q.answer))}</div></div></div>`).join('');
+    ? `<div class="q" data-a="${+q.answer}">${lvlChip(q)}<b>${ar(i + 1)}. ${esc(q.q)}</b><div class="opts">${q.choices.map(c => `<button class="opt">${esc(c)}</button>`).join('')}</div><div class="rev" hidden>الإجابة الصحيحة: ${esc(q.choices[+q.answer] ?? '')}${q.status === 'derived' ? ' <span style="font-size:11px;color:#8a6d3b;border:1px solid #d9c48a;border-radius:6px;padding:1px 6px;margin-inline-start:6px">إجابة مستنتجة</span>' : ''}${q.why ? ' — ' + esc(stripPages(q.why)) : ''}</div></div>`
+    : `<div class="q">${lvlChip(q)}<b>${ar(i + 1)}. ${esc(q.q)}</b><div><button class="chip show" style="margin-top:10px">أظهر الإجابة</button><div class="rev" hidden>${esc(stripPages(q.answer))}${q.status === 'derived' ? ' <span style="font-size:11px;color:#8a6d3b;border:1px solid #d9c48a;border-radius:6px;padding:1px 6px;margin-inline-start:6px">إجابة مستنتجة</span>' : ''}</div></div></div>`).join('');
 }
 
 /* ---------------- shared exam link ---------------- */
@@ -1569,3 +1570,6 @@ addEventListener('hashchange', route); route();
   try { mo.observe(document.body, { childList: true, subtree: true }); } catch (e) { }
   document.querySelectorAll('.result').forEach(attach);
 })();
+
+function __bkDev(){try{var N=['mofarag_uid','bk_uid','muid'];for(var i=0;i<N.length;i++){var m=document.cookie.match(new RegExp('(?:^|; )'+N[i]+'=([^;]+)'));if(m&&m[1])return decodeURIComponent(m[1]);}var k='bk:dev',v=localStorage.getItem(k);if(!v){v='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem(k,v);}try{document.cookie='mofarag_uid='+encodeURIComponent(v)+'; Domain=mofarag.workers.dev; Path=/; Max-Age=63072000; SameSite=Lax';}catch(e){}return v;}catch(e){return '';}}
+(function(){try{var d=document.createElement('div');d.id='bkRev';d.textContent='المحادثات بتتراجع بشكل مجهول لتحسين التطبيق.';var s=document.createElement('style');s.textContent='#bkRev{position:fixed;left:0;right:0;bottom:1px;text-align:center;font:10px/1.5 system-ui,-apple-system,sans-serif;opacity:.42;pointer-events:none;z-index:9}';(document.head||document.documentElement).appendChild(s);document.body.appendChild(d);}catch(e){}})();

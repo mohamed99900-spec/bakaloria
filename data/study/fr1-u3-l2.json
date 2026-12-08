@@ -1,1 +1,194 @@
-{"id":"fr1-u3-l2","title":"Mes sports préférés","subject":"الفرنساوي","book":"Français","unit":"Unité 3 — Mon temps libre","explain":"## فكرة الدرس\nفكرة الدرس هي تمارين الوحدة 2 في الكتاب المدرسي للغة الفرنسية، وتتضمن تمارين مختلفة لتعزيز فهم الطلاب للغة الفرنسية.\n\n## أهم المحاور\nأهم المحاور في هذا الدرس هي:\n- تمارين تحليل المعلومات وتحديد المهن.\n- تمارين إكمال الجمل باستخدام الكلمات المناسبة.\n- تمارين قواعد اللغة الفرنسية المتعلقة بالفعل والشك واليقين.\n- تمارين كتابة نصوص قصيرة حول مواقف شخصية.\n\n## المفردات الصعبة ومعانيها\nالمفردات الصعبة ومعانيها في هذا الدرس هي:\n- **recul**: يعني القدرة على تحليل المعلومات بدون قبولها بدون تفكير.\n- **viralité**: يعني سرعة انتشار المحتوى على الإنترنت.\n- **intox**: يعني المعلومات الخاطئة أو المضللة.\n- **consentement éclairé**: يعني الموافقة بعد إعطاء المعلومات الكافية.\n- **générative**: تعني القدرة على إنشاء محتوى جديد.\n\n## خلاصة\nخلاصة هذا الدرس في ثلاث نقاط هي:\n- تعزيز فهم الطلاب للغة الفرنسية من خلال تمارين مختلفة.\n- تطوير مهارات الطلاب في تحليل المعلومات وتحديد المهن.\n- تعزيز مهارات الكتابة والتفكير النقدي لدى الطلاب.","summary":{},"map":{},"qa":[{"q":"Où habite Ahmed d'après le texte ?","choices":["à Paris, en France","à Rome, en Italie","au Caire, en Égypte","à Londres, en Angleterre"],"answer":2,"why":"واختيار Paris غلط لأنها عاصمة فرنسا وليست المدينة المذكورة في النص. واختيار Londres غلط لأنه غير مذكور في النص. واختيار Rome غلط لأنه غير مرتبط بمكان سكن أحمد.","level":"basic","type":"mcq"},{"q":"Quel sport Emma préfère-t-elle ?","choices":["le tennis","le football","la natation","le volley-ball"],"answer":2,"why":"واختيار le football غلط لأنه رياضة Lucas. واختيار le tennis غلط لأنه رياضة Tom. واختيار le volley-ball غلط لأنه غير مرتبط بإيما في النص.","level":"basic","type":"mcq"},{"q":"Pour pratiquer quel sport a-t-on besoin d’un volant d’après le lexique ?","choices":["le basket-ball","du badminton","le football","le tennis"],"answer":1,"why":"واختيار le tennis غلط لأنه يتطلب raquette de tennis. واختيار le football غلط لأنه يتطلب un ballon de football. واختيار le basket-ball غلط لأنه يتطلب un ballon de basket.","level":"basic","type":"mcq"},{"q":"Où Tom joue-t-il au tennis le week-end ?","choices":["à la piscine","dans un club sportif","au stade","dans la classe"],"answer":1,"why":"واختيار à la piscine غلط لأنه مكان Emma للناتاسيون. واختيار dans la classe غلط لأنه مكان للدراسة وليس للتنس. واختيار au stade غلط لأنه غير مذكور كمكان للعب توم.","level":"mid","type":"mcq"},{"q":"Choisissez la phrase correcte avec l’article convenable pour exprimer le refus d’un sport dangereux:","choices":["Je ne fais pas de la boxe, c’est dangereux.","Je ne fais pas de boxe, c’est dangereux.","Je ne fais pas la boxe, c’est dangereux.","Je ne fais pas du boxe, c’est dangereux."],"answer":1,"why":"الإجابة الصحيحة: Je ne fais pas de boxe, c’est dangereux.","level":"mid","type":"mcq"},{"q":"Quel équipement faut-il pour la natation d’après la liste des équipements ?","choices":["une raquette de tennis","un bonnet et des lunettes","un ballon de football","des gants de boxe"],"answer":1,"why":"واختيار un ballon de football غلط لأنه لكرة القدم. واختيار une raquette de tennis غلط لأنه للتنس. واختيار des gants de boxe غلط لأنه للملاكمة.","level":"mid","type":"mcq"},{"q":"Pourquoi ces jeunes font-ils du sport d’après le document ?","choices":[],"answer":"Il nous aide à être actifs, heureux, en bonne santé et nous donne confiance.","why":"","level":"advanced","type":"short"}],"source":"المصدر: كتاب Français — Unité 3 — Mon temps libre — درس Mes sports préférés — صفحة ٩٣–١٠٠","partial":false}
+{
+ "id": "fr1-u3-l2",
+ "title": "Mes sports préférés",
+ "subject": "الفرنساوي",
+ "book": "Français",
+ "unit": "Unité 3 — Mon temps libre",
+ "explain": "## فكرة الدرس\nفكرة الدرس هي تمارين الوحدة 2 في الكتاب المدرسي للغة الفرنسية، وتتضمن تمارين مختلفة لتعزيز فهم الطلاب للغة الفرنسية.\n\n## أهم المحاور\nأهم المحاور في هذا الدرس هي:\n- تمارين تحليل المعلومات وتحديد المهن.\n- تمارين إكمال الجمل باستخدام الكلمات المناسبة.\n- تمارين قواعد اللغة الفرنسية المتعلقة بالفعل والشك واليقين.\n- تمارين كتابة نصوص قصيرة حول مواقف شخصية.\n\n## المفردات الصعبة ومعانيها\nالمفردات الصعبة ومعانيها في هذا الدرس هي:\n- **recul**: يعني القدرة على تحليل المعلومات بدون قبولها بدون تفكير.\n- **viralité**: يعني سرعة انتشار المحتوى على الإنترنت.\n- **intox**: يعني المعلومات الخاطئة أو المضللة.\n- **consentement éclairé**: يعني الموافقة بعد إعطاء المعلومات الكافية.\n- **générative**: تعني القدرة على إنشاء محتوى جديد.\n\n## خلاصة\nخلاصة هذا الدرس في ثلاث نقاط هي:\n- تعزيز فهم الطلاب للغة الفرنسية من خلال تمارين مختلفة.\n- تطوير مهارات الطلاب في تحليل المعلومات وتحديد المهن.\n- تعزيز مهارات الكتابة والتفكير النقدي لدى الطلاب.",
+ "summary": {
+  "points": [
+   "التعبير عن الرياضات المفضلة باستخدام الأفعال jouer و faire و pratiquer",
+   "تمييز حروف الجر حسب الفعل: jouer à / au، faire de / du، pratiquer le / la",
+   "مفردات الرياضات: كرة القدم، السباحة، التنس، الجودو، الملاكمة، التزلج، الريشة الطائرة، الكرة الطائرة، كرة السلة، الرجبي، الإسكواش، الكاراتيه، الجمباز، تنس الطاولة، البادمينتون، الرماية، رفع الأثقال، التزلج على اللوح، المبارزة، الرماية بالقوس",
+   "معدات كل رياضة: كرة قدم، كرة سلة، مضرب تنس، كرة طائرة، قبعة سباحة، نظارات سباحة، حذاء كرة قدم، خوذة ودراجة، قفازات ملاكمة، كيمونو جودو، حزام كاراتيه، أثقال، زلاجات وعصيان، لوح تزلج، مضرب ريشة، طائرة ريشة، كرة رجبي، بدلة رياضية، أحذية رياضية، قفازات، مايوه، كيمونو",
+   "قاعدة النطق: صوت [e] يكتب é/ée أو er/ez في نهاية الكلمة، وصوت [ɛ] يكتب è/ê",
+   "أهمية الرياضة للصحة والنشاط والسعادة والثقة بالنفس",
+   "نماذج لملء استمارات وبرامج رياضية مدرسية"
+  ],
+  "terms": [
+   {
+    "t": "jouer à",
+    "d": "يلعب + رياضة بالكرة (يستخدم حرف الجر à)"
+   },
+   {
+    "t": "faire de",
+    "d": "يمارس + رياضة فردية/نشاط (يستخدم حرف الجر de)"
+   },
+   {
+    "t": "pratiquer",
+    "d": "يمارس + رياضة (مباشر بدون حرف جر)"
+   },
+   {
+    "t": "le football",
+    "d": "كرة القدم"
+   },
+   {
+    "t": "la natation",
+    "d": "السباحة"
+   },
+   {
+    "t": "le tennis",
+    "d": "التنس"
+   },
+   {
+    "t": "le judo",
+    "d": "الجودو"
+   },
+   {
+    "t": "la boxe",
+    "d": "الملاكمة"
+   }
+  ],
+  "laws": [
+   "jouer à + sport (à + le = au، à + les = aux)",
+   "faire de + sport (de + le = du، de + les = des)",
+   "pratiquer + le/la/l'/les + sport (بدون حرف جر)"
+  ],
+  "dates": []
+ },
+ "map": {
+  "root": "Mes sports préférés",
+  "branches": [
+   {
+    "name": "أفعال الرياضة",
+    "items": [
+     "jouer à / au",
+     "faire de / du",
+     "pratiquer le / la"
+    ]
+   },
+   {
+    "name": "مفردات الرياضات",
+    "items": [
+     "كرة القدم، السباحة، التنس",
+     "الجودو، الملاكمة، التزلج",
+     "الريشة، الطائرة، السلة، الرجبي"
+    ]
+   },
+   {
+    "name": "المعدات الرياضية",
+    "items": [
+     "كرات: قدم، سلة، طائرة، رجبي",
+     "مضارب: تنس، ريشة، طائرة ريشة",
+     "ملابس: كيمونو، حزام، بدلة، مايوه",
+     "إكسسوارات: خوذة، قفازات، نظارات، قبعة"
+    ]
+   },
+   {
+    "name": "قاعدة النطق",
+    "items": [
+     "صوت [e]: é، ée، er، ez",
+     "صوت [ɛ]: è، ê"
+    ]
+   },
+   {
+    "name": "فوائد الرياضة",
+    "items": [
+     "صحة جيدة",
+     "نشاط وسعادة",
+     "ثقة بالنفس"
+    ]
+   }
+  ]
+ },
+ "qa": [
+  {
+   "q": "Où habite Ahmed d'après le texte ?",
+   "choices": [
+    "à Paris, en France",
+    "à Rome, en Italie",
+    "au Caire, en Égypte",
+    "à Londres, en Angleterre"
+   ],
+   "answer": 2,
+   "why": "واختيار Paris غلط لأنها عاصمة فرنسا وليست المدينة المذكورة في النص. واختيار Londres غلط لأنه غير مذكور في النص. واختيار Rome غلط لأنه غير مرتبط بمكان سكن أحمد.",
+   "level": "basic",
+   "type": "mcq"
+  },
+  {
+   "q": "Quel sport Emma préfère-t-elle ?",
+   "choices": [
+    "le tennis",
+    "le football",
+    "la natation",
+    "le volley-ball"
+   ],
+   "answer": 2,
+   "why": "واختيار le football غلط لأنه رياضة Lucas. واختيار le tennis غلط لأنه رياضة Tom. واختيار le volley-ball غلط لأنه غير مرتبط بإيما في النص.",
+   "level": "basic",
+   "type": "mcq"
+  },
+  {
+   "q": "Pour pratiquer quel sport a-t-on besoin d’un volant d’après le lexique ?",
+   "choices": [
+    "le basket-ball",
+    "du badminton",
+    "le football",
+    "le tennis"
+   ],
+   "answer": 1,
+   "why": "واختيار le tennis غلط لأنه يتطلب raquette de tennis. واختيار le football غلط لأنه يتطلب un ballon de football. واختيار le basket-ball غلط لأنه يتطلب un ballon de basket.",
+   "level": "basic",
+   "type": "mcq"
+  },
+  {
+   "q": "Où Tom joue-t-il au tennis le week-end ?",
+   "choices": [
+    "à la piscine",
+    "dans un club sportif",
+    "au stade",
+    "dans la classe"
+   ],
+   "answer": 1,
+   "why": "واختيار à la piscine غلط لأنه مكان Emma للناتاسيون. واختيار dans la classe غلط لأنه مكان للدراسة وليس للتنس. واختيار au stade غلط لأنه غير مذكور كمكان للعب توم.",
+   "level": "mid",
+   "type": "mcq"
+  },
+  {
+   "q": "Choisissez la phrase correcte avec l’article convenable pour exprimer le refus d’un sport dangereux:",
+   "choices": [
+    "Je ne fais pas de la boxe, c’est dangereux.",
+    "Je ne fais pas de boxe, c’est dangereux.",
+    "Je ne fais pas la boxe, c’est dangereux.",
+    "Je ne fais pas du boxe, c’est dangereux."
+   ],
+   "answer": 1,
+   "why": "الإجابة الصحيحة: Je ne fais pas de boxe, c’est dangereux.",
+   "level": "mid",
+   "type": "mcq"
+  },
+  {
+   "q": "Quel équipement faut-il pour la natation d’après la liste des équipements ?",
+   "choices": [
+    "une raquette de tennis",
+    "un bonnet et des lunettes",
+    "un ballon de football",
+    "des gants de boxe"
+   ],
+   "answer": 1,
+   "why": "واختيار un ballon de football غلط لأنه لكرة القدم. واختيار une raquette de tennis غلط لأنه للتنس. واختيار des gants de boxe غلط لأنه للملاكمة.",
+   "level": "mid",
+   "type": "mcq"
+  },
+  {
+   "q": "Pourquoi ces jeunes font-ils du sport d’après le document ?",
+   "choices": [],
+   "answer": "Il nous aide à être actifs, heureux, en bonne santé et nous donne confiance.",
+   "why": "",
+   "level": "advanced",
+   "type": "short"
+  }
+ ],
+ "source": "المصدر: كتاب Français — Unité 3 — Mon temps libre — درس Mes sports préférés — صفحة ٩٣–١٠٠",
+ "partial": false
+}

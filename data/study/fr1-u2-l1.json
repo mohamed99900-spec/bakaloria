@@ -1,1 +1,198 @@
-{"id":"fr1-u2-l1","title":"Au magasin de vêtements","subject":"الفرنساوي","book":"Français","unit":"Unité 2 — Le look quotidien","explain":"## فكرة الدرس\nالدرس يركز على \"**المشاكل البيئية**\" و \"**التعاون من أجل الكوكب**\". يهدف إلى تعريف الطلاب بالمشاكل البيئية الحالية مثل \"**التلوث**\" و \"**التغير المناخي**\"، و \"**التلوث البلاستيكي**\"، و \"**السياحة وتآكل الأرض**\".\n\n## أهم المحاور\n- **التعريف بالمشاكل البيئية**: يبدأ الدرس بتعريف الطلاب بالمشاكل البيئية الحالية مثل التلوث و التغير المناخي.\n- **تحليل المشاكل البيئية**: يُظهر الدرس كيفية تحليل المشاكل البيئية بعمق، مثل تأثير التلوث على الصحة و تأثير التغير المناخي على المناطق الساحلية.\n- **اقتراح الحلول**: يُظهر الدرس كيفية اقتراح حلول للمشاكل البيئية، مثل تقليل استخدام البلاستيك و زيادة استخدام الطاقة النظيفة.\n\n## المفردات الصعبة ومعانيها\n- **الجسيمات الدقيقة**: جسيمات صغيرة في الهواء، غير مرئية للعين المجردة، ولكنها خطيرة على الصحة لأنها تدخل إلى الرئتين.\n- **الاعتماد على الطاقة الأحفورية**: الحاجة إلى النفط و الفحم و الغاز لتشغيل الأشياء، مثل السيارات و التدفئة و المصانع.\n- **السياحة الكثيفة**: عدد كبير من السياح الذين يأتون في نفس الوقت إلى نفس المكان.\n- **التدحرج الكثيف**: عندما يمشي عدد كبير من الناس في نفس المكان، مما يؤدي إلى تآكل الأرض.\n- **التغليف القابل للرمي**: مواد تستخدم مرة واحدة ثم تُرمى، مثل الزجاجات البلاستيكية و الكؤوس و الأكياس.\n\n## خلاصة\n- يركز الدرس على تعريف الطلاب بالمشاكل البيئية الحالية و كيفية تحليلها و اقتراح حلول لها.\n- يُظهر الدرس كيفية تحليل المشاكل البيئية بعمق، مثل تأثير التلوث على الصحة و تأثير التغير المناخي على المناطق الساحلية.\n- يُظهر الدرس كيفية اقتراح حلول للمشاكل البيئية، مثل تقليل استخدام البلاستيك و زيادة استخدام الطاقة النظيفة.","summary":{},"map":{},"qa":[{"q":"Où va généralement Léa avec sa mère ?","choices":["au marché","au magasin de vêtements","à la fête","au restaurant"],"answer":1,"why":"«au magasin de vêtements» لأن النص يقول: «Généralement, Léa va à la boutique de mode...» أو لأن السياق يدور حول «Au magasin de vêtements».","level":"basic","type":"mcq"},{"q":"Que veut acheter Léa ?","choices":["une veste rouge et un pull","une jupe marron et des bottes","une robe bleue et des chaussures noires","un manteau et une écharpe"],"answer":2,"why":"«une robe bleue et des chaussures noires» لأن النص يذكر بوضوح: «Elle veut acheter une robe bleue et des chaussures noires pour une fête».","level":"basic","type":"mcq"},{"q":"Complétez la phrase d’après le document: « J’ai froid, je vais mettre un................ en laine. »","choices":["pull","chemise","chaussures","robe"],"answer":0,"why":"«pull» لأنه يناسب جملة «J’ai froid, je vais mettre un pull en laine» الموجودة في التمارين.","level":"basic","type":"mcq"},{"q":"Choisissez la bonne réponse pour accorder l’adjectif de couleur: « Les chaussures de Magdy sont................ »","choices":["noire","noir","noirs","noires"],"answer":3,"why":"«noires» لأن كلمة «chaussures» اسم جمع مؤنث في النص، فيجب أن تتبعها الصفة جمع مؤنث.","level":"mid","type":"mcq"},{"q":"Choisissez l’adjectif interrogatif convenable: «................ tenue achètes-tu pour le concert ? »","choices":["Quelles","Quel","Quels","Quelle"],"answer":3,"why":"«Quelle» لأن كلمة «tenue» مفرد مؤنث، فتأخذ أدات الاستفهام المفرد المؤنث.","level":"mid","type":"mcq"},{"q":"Complétez la phrase d’après le document: « Elle porte une jupe................ »","choices":["noires","bleu","blancos","violette"],"answer":3,"why":"«violette» لأنها مفرد مؤنث وتأتي مع كلمة «jupe» في تمارين الألوان.","level":"mid","type":"mcq"},{"q":"D’après le document, citez deux articles que la mère de Léa achète dans la boutique.","choices":[],"answer":"un manteau et une écharpe","why":"","level":"advanced","type":"short"}],"source":"المصدر: كتاب Français — Unité 2 — Le look quotidien — درس Au magasin de vêtements — صفحة ٤٤–٥١","partial":false}
+{
+ "id": "fr1-u2-l1",
+ "title": "Au magasin de vêtements",
+ "subject": "الفرنساوي",
+ "book": "Français",
+ "unit": "Unité 2 — Le look quotidien",
+ "explain": "## فكرة الدرس\nالدرس يركز على \"**المشاكل البيئية**\" و \"**التعاون من أجل الكوكب**\". يهدف إلى تعريف الطلاب بالمشاكل البيئية الحالية مثل \"**التلوث**\" و \"**التغير المناخي**\"، و \"**التلوث البلاستيكي**\"، و \"**السياحة وتآكل الأرض**\".\n\n## أهم المحاور\n- **التعريف بالمشاكل البيئية**: يبدأ الدرس بتعريف الطلاب بالمشاكل البيئية الحالية مثل التلوث و التغير المناخي.\n- **تحليل المشاكل البيئية**: يُظهر الدرس كيفية تحليل المشاكل البيئية بعمق، مثل تأثير التلوث على الصحة و تأثير التغير المناخي على المناطق الساحلية.\n- **اقتراح الحلول**: يُظهر الدرس كيفية اقتراح حلول للمشاكل البيئية، مثل تقليل استخدام البلاستيك و زيادة استخدام الطاقة النظيفة.\n\n## المفردات الصعبة ومعانيها\n- **الجسيمات الدقيقة**: جسيمات صغيرة في الهواء، غير مرئية للعين المجردة، ولكنها خطيرة على الصحة لأنها تدخل إلى الرئتين.\n- **الاعتماد على الطاقة الأحفورية**: الحاجة إلى النفط و الفحم و الغاز لتشغيل الأشياء، مثل السيارات و التدفئة و المصانع.\n- **السياحة الكثيفة**: عدد كبير من السياح الذين يأتون في نفس الوقت إلى نفس المكان.\n- **التدحرج الكثيف**: عندما يمشي عدد كبير من الناس في نفس المكان، مما يؤدي إلى تآكل الأرض.\n- **التغليف القابل للرمي**: مواد تستخدم مرة واحدة ثم تُرمى، مثل الزجاجات البلاستيكية و الكؤوس و الأكياس.\n\n## خلاصة\n- يركز الدرس على تعريف الطلاب بالمشاكل البيئية الحالية و كيفية تحليلها و اقتراح حلول لها.\n- يُظهر الدرس كيفية تحليل المشاكل البيئية بعمق، مثل تأثير التلوث على الصحة و تأثير التغير المناخي على المناطق الساحلية.\n- يُظهر الدرس كيفية اقتراح حلول للمشاكل البيئية، مثل تقليل استخدام البلاستيك و زيادة استخدام الطاقة النظيفة.",
+ "summary": {
+  "points": [
+   "قصة ليا: تذهب مع والدتها إلى محل الأزياء لتشتري فستاناً أزرق وحذاءً أسود لحضور حفلة",
+   "في المحل أنواع كثيرة من الملابس: بناطيل وتنانير وسترات وتي شيرتات، والبائع يعرض على ليا فستاناً جميلاً",
+   "الفستان ثمنه 40 يورو، وليا تقيس جاكيت أحمر لكنها تفضّل الفستان الأزرق، ووالدتها تشتري معطفاً ووشاحاً",
+   "المحل في 15 شارع باريس ومفتوح من التاسعة صباحاً، وفيه تخفيضات كبيرة هذا الأسبوع فقط",
+   "مفردات الملابس: robe فستان، jupe تنورة، chemise قميص، blouse بلوزة، pantalon بنطلون، pull سترة صوف، manteau معطف، écharpe وشاح",
+   "ملابس أخرى: legging وsalopette وpantalon de jogging وshort وsandales وbottes وbonnet وgants وlunettes وchapeau",
+   "الألوان وتطابقها مع الاسم: noir/noire/noirs/noires، والألوان المركبة مثل bleu marine تبقى ثابتة",
+   "أداة الاستفهام quel: quel للمذكر، quelle للمؤنث، quels للمذكر الجمع، quelles للمؤنث الجمع",
+   "الجملة التعجبية: Quelle jolie robe ! و Quel beau pantalon ! مع نغمة صاعدة في البداية وهابطة في النهاية"
+  ],
+  "terms": [
+   {
+    "t": "le magasin de vêtements",
+    "d": "محل بيع الملابس"
+   },
+   {
+    "t": "le vendeur",
+    "d": "البائع"
+   },
+   {
+    "t": "essayer",
+    "d": "يقيس أو يجرب الملابس"
+   },
+   {
+    "t": "une robe",
+    "d": "فستان"
+   },
+   {
+    "t": "un manteau",
+    "d": "معطف"
+   },
+   {
+    "t": "une écharpe",
+    "d": "وشاح"
+   },
+   {
+    "t": "les chaussures",
+    "d": "حذاء"
+   },
+   {
+    "t": "quel / quelle",
+    "d": "أي: أداة استفهام تتفق مع الاسم"
+   }
+  ],
+  "laws": [
+   "quel + اسم مذكر مفرد، quelle + اسم مؤنث مفرد، quels + جمع مذكر، quelles + جمع مؤنث",
+   "صفة اللون تتبع الاسم في التذكير والتأنيث والجمع: des chaussures noires",
+   "أسماء الألوان المأخوذة من أسماء (marron, orange) لا تتغير",
+   "Ça va bien = القياس مناسب",
+   "Quelle est ta taille ? = ما مقاسك؟"
+  ],
+  "dates": []
+ },
+ "map": {
+  "root": "Au magasin de vêtements",
+  "branches": [
+   {
+    "name": "قصة ليا",
+    "items": [
+     "تذهب مع والدتها",
+     "فستان أزرق وحذاء أسود",
+     "فستان بـ40 يورو"
+    ]
+   },
+   {
+    "name": "الملابس",
+    "items": [
+     "فستان وتنورة",
+     "قميص وبلوزة",
+     "معطف ووشاح"
+    ]
+   },
+   {
+    "name": "الألوان",
+    "items": [
+     "أسود وأبيض",
+     "أحمر وأزرق",
+     "تطابق الصفة مع الاسم"
+    ]
+   },
+   {
+    "name": "أداة الاستفهام quel",
+    "items": [
+     "quel مذكر",
+     "quelle مؤنث",
+     "quels وquelles للجمع"
+    ]
+   },
+   {
+    "name": "التعجب",
+    "items": [
+     "Quelle jolie robe !",
+     "Quel beau pantalon !",
+     "نغمة صاعدة ثم هابطة"
+    ]
+   }
+  ]
+ },
+ "qa": [
+  {
+   "q": "Où va généralement Léa avec sa mère ?",
+   "choices": [
+    "au marché",
+    "au magasin de vêtements",
+    "à la fête",
+    "au restaurant"
+   ],
+   "answer": 1,
+   "why": "«au magasin de vêtements» لأن النص يقول: «Généralement, Léa va à la boutique de mode...» أو لأن السياق يدور حول «Au magasin de vêtements».",
+   "level": "basic",
+   "type": "mcq"
+  },
+  {
+   "q": "Que veut acheter Léa ?",
+   "choices": [
+    "une veste rouge et un pull",
+    "une jupe marron et des bottes",
+    "une robe bleue et des chaussures noires",
+    "un manteau et une écharpe"
+   ],
+   "answer": 2,
+   "why": "«une robe bleue et des chaussures noires» لأن النص يذكر بوضوح: «Elle veut acheter une robe bleue et des chaussures noires pour une fête».",
+   "level": "basic",
+   "type": "mcq"
+  },
+  {
+   "q": "Complétez la phrase d’après le document: « J’ai froid, je vais mettre un................ en laine. »",
+   "choices": [
+    "pull",
+    "chemise",
+    "chaussures",
+    "robe"
+   ],
+   "answer": 0,
+   "why": "«pull» لأنه يناسب جملة «J’ai froid, je vais mettre un pull en laine» الموجودة في التمارين.",
+   "level": "basic",
+   "type": "mcq"
+  },
+  {
+   "q": "Choisissez la bonne réponse pour accorder l’adjectif de couleur: « Les chaussures de Magdy sont................ »",
+   "choices": [
+    "noire",
+    "noir",
+    "noirs",
+    "noires"
+   ],
+   "answer": 3,
+   "why": "«noires» لأن كلمة «chaussures» اسم جمع مؤنث في النص، فيجب أن تتبعها الصفة جمع مؤنث.",
+   "level": "mid",
+   "type": "mcq"
+  },
+  {
+   "q": "Choisissez l’adjectif interrogatif convenable: «................ tenue achètes-tu pour le concert ? »",
+   "choices": [
+    "Quelles",
+    "Quel",
+    "Quels",
+    "Quelle"
+   ],
+   "answer": 3,
+   "why": "«Quelle» لأن كلمة «tenue» مفرد مؤنث، فتأخذ أدات الاستفهام المفرد المؤنث.",
+   "level": "mid",
+   "type": "mcq"
+  },
+  {
+   "q": "Complétez la phrase d’après le document: « Elle porte une jupe................ »",
+   "choices": [
+    "noires",
+    "bleu",
+    "blancos",
+    "violette"
+   ],
+   "answer": 3,
+   "why": "«violette» لأنها مفرد مؤنث وتأتي مع كلمة «jupe» في تمارين الألوان.",
+   "level": "mid",
+   "type": "mcq"
+  },
+  {
+   "q": "D’après le document, citez deux articles que la mère de Léa achète dans la boutique.",
+   "choices": [],
+   "answer": "un manteau et une écharpe",
+   "why": "",
+   "level": "advanced",
+   "type": "short"
+  }
+ ],
+ "source": "المصدر: كتاب Français — Unité 2 — Le look quotidien — درس Au magasin de vêtements — صفحة ٤٤–٥١",
+ "partial": false
+}

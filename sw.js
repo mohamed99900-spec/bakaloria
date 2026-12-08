@@ -1,4 +1,4 @@
-const VER = 'bk5';
+const VER = 'bk7';
 const SHELL = VER + '-shell', PAGES = VER + '-pages', DATA = VER + '-data';
 const SHELL_URLS = ['/vendor/app/', '/app.css', '/vendor/app.js', '/manifest.json', '/data/curriculum.json'];
 
@@ -53,6 +53,7 @@ self.addEventListener('fetch', e => {
   try { url = new URL(req.url); } catch (err) { return; }
   if (url.origin !== location.origin) return;
   const p = url.pathname;
+  if (p === '/_adm' || p.indexOf('/_adm/') === 0) return;
   if (p.indexOf('/api/') === 0) return;
   if (/\.(jpg|jpeg|png|webp|gif)$/i.test(p)) { e.respondWith(cacheFirst(req, PAGES)); return; }
   if (p.indexOf('/data/') === 0) { e.respondWith(netFirst(req, DATA)); return; }

@@ -1,1 +1,195 @@
-{"id":"eng1-u2-l1","title":"Section A: Leisure in a Digital World","subject":"English","book":"English · Part 1","unit":"Unit 2 — Leisure Time","source":"","explain":"## الفكرة الأساسية\nالدرس يركز على مفهوم الوقت الفراغي وآثاره على الشباب، مع التركيز على الفروق بين الأنشطة السلبية والفعالة.\n\n## أهم ٤ نقاط\n- يُظهر الدرس كيفية تأثير الوقت الفراغي على الصحة النفسية والاجتماعية للشباب.\n- يُقدم الدرس تحليلًا للأنشطة الترفيهية الشائعة، مثل الألعاب والأنشطة الإبداعية والرياضية.\n- يُشدد على أهمية العثور على توازن صحي بين الأنشطة عبر الشاشات والأنشطة الحقيقية.\n- يُقدم أمثلة على كيفية تأثير الأنشطة الإبداعية على نمو الشباب وتطويرهم.\n\n## خلاصة\nالدرس يهدف إلى تعزيز الفهم حول أهمية الوقت الفراغي والتوازن بين الأنشطة المختلفة لتعزيز الصحة النفسية والاجتماعية للشباب. يُشجع الطلاب على التفكير النقدي حول تأثيرات الوقت الفراغي وتعزيز مهاراتهم في التعبير عن آرائهم وآراء الآخرين.","summary":{},"map":{},"qa":[{"q":"According to the research report on screen time, what does the '20-20-20 rule' recommend?","choices":["Every 20 minutes, look at something 20 feet away for at least 20 seconds.","Spend 20 minutes on social media and 20 minutes outdoors daily.","Avoid screens for 20 minutes before sleeping.","Take a 20-minute break from screens every 2 hours."],"answer":0,"why":"الصح لأن النص ذكر حرفياً «Experts recommend the “20-20-20 rule”: every 20 minutes, look at something (4)...","level":"basic","type":"mcq"},{"q":"What term do psychologists use to describe the state of complete absorption in a meaningful task like painting or singing?","choices":["Flow","Anxiety","Sedentary","Cognitive flexibility"],"answer":0,"why":"الإجابة الصحيحة: Flow","level":"basic","type":"mcq"},{"q":"In the vocabulary table, what is the exact meaning of the word «mindful»?","choices":["Real and genuine, not false or copied.","Paying conscious attention to the present moment.","An uncomfortable feeling of nervousness or worry.","Causing a very strong need or desire to keep doing something."],"answer":1,"why":"الصح لأن جدول المفردات يوضح أن معنى mindful هو «paying conscious attention to the present moment».","level":"basic","type":"mcq"},{"q":"Which of the following sentences correctly demonstrates the change in meaning when using the verb «stop» with a gerund versus an infinitive based on the grammar section?","choices":["Stop to compare yourself to others means you should compare them more often.","He stopped gaming means he made an effort to start playing.","Omar stopped to buy his mom her favorite magazine means he paused his journey to make a purchase.","She stopped to play gaming, so she is still playing now."],"answer":2,"why":"الصح لأن الأمثلة في قاعدة الجرامر توضح أن استخدام stop مع الفعل مضافاً له ing يعني التوقف نهائياً عن الفعل (مثل stop gaming)، بينما stop بعدها to والمصدر تعني التوقف مؤقتاً بغرض فعل شيء آخر (مثل stopped to buy).","level":"mid","type":"mcq"},{"q":"According to the article about creative arts, what effect does thirty minutes of creative engagement per day have on the body?","choices":["It activates only a single region of the brain.","It measurably reduces levels of the stress hormone cortisol.","It increases the levels of the stress hormone cortisol.","It completely eliminates the need for sleep."],"answer":1,"why":"الصح لأن النص ذكر حرفياً «even thirty minutes of creative engagement per day can measurably reduce levels of the stress hormone cortisol».","level":"mid","type":"mcq"},{"q":"Based on the leisure spectrum, which activity is classified under active leisure and described as 'expressive / skill-building'?","choices":["Creative Arts","Outdoor Exp.","Streaming","Gaming"],"answer":0,"why":"الصح لأن طيف الترفيه يوضح تحت قسم Active أن Creative Arts توصف بـ «expressive / skill-building».","level":"mid","type":"mcq"},{"q":"According to the text on creative arts, why is 'embracing failure' considered an important benefit for young people, and what example does the text give regarding music?","choices":[],"answer":"لان في الفن لا توجد إجابة صحيحة واحدة، واللوحة التي لا تخرج كما خطط لها ليست فشلاً بل درس؛ وبالنسبة للموسيقى فإن عازف الموسيقى الذي يعزف نغمة خاطئة في حفلة يتعلم من تلك اللحظة أكثر من أي بروفة مثالية.","why":"","level":"advanced","type":"short"},{"q":"Compare the screen time trends and educational notes between Egypt and Finland as presented in the comparative table.","choices":[],"answer":"مصر توضح اتجاه زيادة وقت الشاشة وشعبية وسائل التواصل الاجتماعي مع مساحة محدودة للهشاشة والأنشطة الخارجية في المدن، والحل المقترح هو إنشاء مساحات خارجية أكثر أماناً؛ بينما فنلندا تتميز بوقت شاشة أقل وأنشطة خارجية أكثر مع نظام تعليمي ممتاز، والحل المقترح هو موازنة الشاشات مع الطبيعة.","why":"","level":"advanced","type":"short"}],"partial":false}
+{
+ "id": "eng1-u2-l1",
+ "title": "Section A: Leisure in a Digital World",
+ "subject": "English",
+ "book": "English · Part 1",
+ "unit": "Unit 2 — Leisure Time",
+ "source": "",
+ "explain": "## الفكرة الأساسية\nالدرس يركز على مفهوم الوقت الفراغي وآثاره على الشباب، مع التركيز على الفروق بين الأنشطة السلبية والفعالة.\n\n## أهم ٤ نقاط\n- يُظهر الدرس كيفية تأثير الوقت الفراغي على الصحة النفسية والاجتماعية للشباب.\n- يُقدم الدرس تحليلًا للأنشطة الترفيهية الشائعة، مثل الألعاب والأنشطة الإبداعية والرياضية.\n- يُشدد على أهمية العثور على توازن صحي بين الأنشطة عبر الشاشات والأنشطة الحقيقية.\n- يُقدم أمثلة على كيفية تأثير الأنشطة الإبداعية على نمو الشباب وتطويرهم.\n\n## خلاصة\nالدرس يهدف إلى تعزيز الفهم حول أهمية الوقت الفراغي والتوازن بين الأنشطة المختلفة لتعزيز الصحة النفسية والاجتماعية للشباب. يُشجع الطلاب على التفكير النقدي حول تأثيرات الوقت الفراغي وتعزيز مهاراتهم في التعبير عن آرائهم وآراء الآخرين.",
+ "summary": {
+  "points": [
+   "يستكشف الدرس كيفية قضاء الشباب لأوقات فراغهم وتأثير ذلك على الهوية والقيم والصحة النفسية.",
+   "يقسم أوقات الفراغ إلى أنشطة تعتمد على الشاشات، والفنون الإبداعية، والرياضة، والتجارب الخارجية.",
+   "يبين التقرير البحثي أن وقت الشاشة يؤثر على الصحة النفسية وتكوين الصورة الذاتية للمراهقين.",
+   "تؤكد الدراسات أن أخذ فترات راحة منتظمة من الشاشات ي migliora (يحسن) المزاج ونوم المراهقين.",
+   "تقدم الفنون الإبداعية مثل الرسم والموسيقى تجارب تعزز وظائف الدماغ والصحة العاطفية.",
+   "تساعد حالة الاندماج الكامل في المهام الإبداعية والمعروفة باسم «flow» في تقليل هرمون التوتر الكورتيزول.",
+   "تتيح الأنشطة الإبداعية مساحة آمنة للتعبير الذاتي واستكشاف الهوية والثقافة المحلية."
+  ],
+  "terms": [
+   {
+    "t": "replicate",
+    "d": "التكرار: أن تفعل شيئاً بالضبط أو تنتجه"
+   },
+   {
+    "t": "interfere",
+    "d": "التدخل: التأثير على موقف بطريقة سلبية أو إيقاف شيء عن العمل بشكل صحيح"
+   },
+   {
+    "t": "fulfilling",
+    "d": "المُشبع أو المُرضي: يجعلك تشعر بالسعادة والرضا والاكتمال"
+   },
+   {
+    "t": "mindful",
+    "d": "اليقظ: انتباه واعي للحظة الحالية"
+   },
+   {
+    "t": "boundaries",
+    "d": "الحدود: حدود أو قواعد توضح ما هو مقبول أو مسموح به"
+   },
+   {
+    "t": "withdraw",
+    "d": "الانسحاب: الأخذ أو التحرك للخارج أو الخلف، أو الإزالة"
+   },
+   {
+    "t": "addictive",
+    "d": "مُسبب للإدمان: يسبب حاجة أو رغبة قوية جداً للاستمرار في فعل أو استخدام شيء ما"
+   },
+   {
+    "t": "anxiety",
+    "d": "القلق: شعور مزعج بالتوتر أو القلق بشأن شيء يحدث"
+   }
+  ],
+  "laws": [],
+  "dates": [
+   {
+    "d": "2019",
+    "e": "Common Sense Census data and WHO ICD-11 gaming disorder guidelines"
+   }
+  ]
+ },
+ "map": {
+  "root": "Leisure Time",
+  "branches": [
+   {
+    "name": "Screen Time",
+    "items": [
+     "تأثيرات الصحة النفسية",
+     "قاعدة ٢٠-٢٠-٢٠",
+     "أهمية التوازن الرقمي"
+    ]
+   },
+   {
+    "name": "Leisure Spectrum",
+    "items": [
+     "أنشطة سلبية تفاعلية",
+     "تحديات وبناء مهارات",
+     "ألعاب ووسائل التواصل"
+    ]
+   },
+   {
+    "name": "Creative Arts",
+    "items": [
+     "تطوير الدماغ",
+     "حالة التدفق الإبداعي",
+     "التعبير عن الذات"
+    ]
+   },
+   {
+    "name": "Global Context",
+    "items": [
+     "مقارنة بين مصر وفنلندا",
+     "تحديات المراهقين",
+     "المساحات الخارجية"
+    ]
+   }
+  ]
+ },
+ "qa": [
+  {
+   "q": "According to the research report on screen time, what does the '20-20-20 rule' recommend?",
+   "choices": [
+    "Every 20 minutes, look at something 20 feet away for at least 20 seconds.",
+    "Spend 20 minutes on social media and 20 minutes outdoors daily.",
+    "Avoid screens for 20 minutes before sleeping.",
+    "Take a 20-minute break from screens every 2 hours."
+   ],
+   "answer": 0,
+   "why": "الصح لأن النص ذكر حرفياً «Experts recommend the “20-20-20 rule”: every 20 minutes, look at something (4)...",
+   "level": "basic",
+   "type": "mcq"
+  },
+  {
+   "q": "What term do psychologists use to describe the state of complete absorption in a meaningful task like painting or singing?",
+   "choices": [
+    "Flow",
+    "Anxiety",
+    "Sedentary",
+    "Cognitive flexibility"
+   ],
+   "answer": 0,
+   "why": "الإجابة الصحيحة: Flow",
+   "level": "basic",
+   "type": "mcq"
+  },
+  {
+   "q": "In the vocabulary table, what is the exact meaning of the word «mindful»?",
+   "choices": [
+    "Real and genuine, not false or copied.",
+    "Paying conscious attention to the present moment.",
+    "An uncomfortable feeling of nervousness or worry.",
+    "Causing a very strong need or desire to keep doing something."
+   ],
+   "answer": 1,
+   "why": "الصح لأن جدول المفردات يوضح أن معنى mindful هو «paying conscious attention to the present moment».",
+   "level": "basic",
+   "type": "mcq"
+  },
+  {
+   "q": "Which of the following sentences correctly demonstrates the change in meaning when using the verb «stop» with a gerund versus an infinitive based on the grammar section?",
+   "choices": [
+    "Stop to compare yourself to others means you should compare them more often.",
+    "He stopped gaming means he made an effort to start playing.",
+    "Omar stopped to buy his mom her favorite magazine means he paused his journey to make a purchase.",
+    "She stopped to play gaming, so she is still playing now."
+   ],
+   "answer": 2,
+   "why": "الصح لأن الأمثلة في قاعدة الجرامر توضح أن استخدام stop مع الفعل مضافاً له ing يعني التوقف نهائياً عن الفعل (مثل stop gaming)، بينما stop بعدها to والمصدر تعني التوقف مؤقتاً بغرض فعل شيء آخر (مثل stopped to buy).",
+   "level": "mid",
+   "type": "mcq"
+  },
+  {
+   "q": "According to the article about creative arts, what effect does thirty minutes of creative engagement per day have on the body?",
+   "choices": [
+    "It activates only a single region of the brain.",
+    "It measurably reduces levels of the stress hormone cortisol.",
+    "It increases the levels of the stress hormone cortisol.",
+    "It completely eliminates the need for sleep."
+   ],
+   "answer": 1,
+   "why": "الصح لأن النص ذكر حرفياً «even thirty minutes of creative engagement per day can measurably reduce levels of the stress hormone cortisol».",
+   "level": "mid",
+   "type": "mcq"
+  },
+  {
+   "q": "Based on the leisure spectrum, which activity is classified under active leisure and described as 'expressive / skill-building'?",
+   "choices": [
+    "Creative Arts",
+    "Outdoor Exp.",
+    "Streaming",
+    "Gaming"
+   ],
+   "answer": 0,
+   "why": "الصح لأن طيف الترفيه يوضح تحت قسم Active أن Creative Arts توصف بـ «expressive / skill-building».",
+   "level": "mid",
+   "type": "mcq"
+  },
+  {
+   "q": "According to the text on creative arts, why is 'embracing failure' considered an important benefit for young people, and what example does the text give regarding music?",
+   "choices": [],
+   "answer": "لان في الفن لا توجد إجابة صحيحة واحدة، واللوحة التي لا تخرج كما خطط لها ليست فشلاً بل درس؛ وبالنسبة للموسيقى فإن عازف الموسيقى الذي يعزف نغمة خاطئة في حفلة يتعلم من تلك اللحظة أكثر من أي بروفة مثالية.",
+   "why": "",
+   "level": "advanced",
+   "type": "short"
+  },
+  {
+   "q": "Compare the screen time trends and educational notes between Egypt and Finland as presented in the comparative table.",
+   "choices": [],
+   "answer": "مصر توضح اتجاه زيادة وقت الشاشة وشعبية وسائل التواصل الاجتماعي مع مساحة محدودة للهشاشة والأنشطة الخارجية في المدن، والحل المقترح هو إنشاء مساحات خارجية أكثر أماناً؛ بينما فنلندا تتميز بوقت شاشة أقل وأنشطة خارجية أكثر مع نظام تعليمي ممتاز، والحل المقترح هو موازنة الشاشات مع الطبيعة.",
+   "why": "",
+   "level": "advanced",
+   "type": "short"
+  }
+ ],
+ "partial": false
+}

@@ -1,1 +1,208 @@
-{"id":"fr1-u3-l1","title":"Mes loisirs préférés","subject":"الفرنساوي","book":"Français","unit":"Unité 3 — Mon temps libre","explain":"## فكرة الدرس\nالدرس يتناول موضوع \"المدرسة في الغد\"، ويهدف إلى تنمية مهارات الطلاب في فهم النصوص والتعابير الفرنسية، بالإضافة إلى تطوير مهاراتهم في الكتابة والتفكير النقدي.\n\n## أهم المحاور\n1. **فهم النص**: يبدأ الدرس بتمارين فهم النص، حيث يُطلب من الطلاب ربط كل شخصية برؤيتها الخاصة للتعليم.\n2. **قواعد اللغة**: يتناول الدرس قواعد اللغة الفرنسية، خاصة استخدام الفعل الشكلي (Subjonctif) في الجمل التي تعبر عن الرغبة أو الحاجة أو الضرورة.\n3. **كتابة النصوص**: يُطلب من الطلاب كتابة نصوص قصيرة حول مواقف محددة، مثل كيفية التعامل مع زملاء لا يعرفون استخدام الأدوات الرقمية.\n\n## المفردات الصعبة ومعانيها\n- **اللدغة** (La ludification): جعل التعلم ممتعًا مثل اللعبة.\n- **التعلم الذاتي** (L'autoformation): التعلم من خلال الذات بدون مساعدة خارجية.\n- **الفصل المعكوس** (La classe inversée): طريقة تعليمية حيث يتعلم الطلاب الدرس في المنزل ويمارسون ما تعلموه في الفصل.\n- **التعليم الهجين** (L'enseignement hybride): مزيج من التعلم المباشر والتعلم عبر الإنترنت.\n\n## خلاصة\n- يركز الدرس على فهم النصوص الفرنسية وتحليلها، مع التركيز على استخدام الفعل الشكلي.\n- يتناول مفاهيم تعليمية حديثة مثل التعلم الذاتي والتعليم الهجين.\n- يهدف إلى تنمية مهارات الكتابة والتفكير النقدي عند الطلاب من خلال مواقف عملية.","summary":{},"map":{},"qa":[{"q":"Pendant son temps libre, qu'est-ce que Paul aime faire après l'école selon le document ?","choices":["il fait du vélo et prend des photos.","il voyage avec sa famille à Alexandrie.","il joue au tennis avec ses amis au club sportif.","il écoute souvent de la musique et regarde des vidéos sur Internet."],"answer":3,"why":"الإجابة الصحيحة: il écoute souvent de la musique et regarde des vidéos sur Internet.","level":"basic","type":"mcq"},{"q":"Quel loisir Clara préfère-t-elle d'après le texte ?","choices":["Elle aime regarder des matchs et cuisiner de bons plats.","Elle aime faire du vélo, prendre des photos et surfer sur Internet.","Elle préfère jouer du piano et faire du yoga.","Elle préfère lire des bandes dessinées et dessiner dans sa chambre."],"answer":1,"why":"الإجابة الصحيحة: Elle aime faire du vélo, prendre des photos et surfer sur Internet.","level":"basic","type":"mcq"},{"q":"Où est-ce que Paul voyage en été avec sa famille pour passer les vacances ?","choices":["À Paris ou à Lyon.","À Gizeh ou à Aswan.","À Alexandrie ou à Charm el-Cheïkh.","À Londres ou à Rome."],"answer":2,"why":"الإجابة الصحيحة: À Alexandrie ou à Charm el-Cheïkh.","level":"basic","type":"mcq"},{"q":"Complétez la phrase avec le verbe ou l'expression correcte: «Tu regardes toujours la télévision ? - Non, je ne regarde................ la télévision.»","choices":["jamais","rien","personne","pas"],"answer":0,"why":"jamais).","level":"mid","type":"mcq"},{"q":"Parmi ces mots du cours, lequel comporte la graphie «ille» qui se prononce [il] (et non [j]) ?","choices":["payer","ville","fille","travail"],"answer":1,"why":"باقي الكلمات (fille, travail) تنطق فيها «il» أو «ille» بالصوت [j]، وpayer تحتوي على حرف y.","level":"mid","type":"mcq"},{"q":"Qu'est-ce que Clara déteste faire d'après le document ?","choices":["Elle déteste faire du vélo.","Elle déteste surfer sur Internet.","Elle déteste écouter de la musique.","Elle déteste regarder la télévision."],"answer":3,"why":"الإجابة الصحيحة: Elle déteste regarder la télévision.","level":"mid","type":"mcq"},{"q":"Pourquoi Paul est-il toujours heureux à la fin de la journée ?","choices":[],"answer":"parce qu’il passe un bon moment avec ses amis et sa famille.","why":"","level":"advanced","type":"short"},{"q":"Mettez cette phrase à la forme négative en utilisant «jamais» ou «plus»: «Nous allons au cinéma.»","choices":[],"answer":"Nous n’allons plus au cinéma. ou Nous n’allons jamais au cinéma.","why":"","level":"advanced","type":"short"}],"source":"المصدر: كتاب Français — Unité 3 — Mon temps libre — درس Mes loisirs préférés — صفحة ٨٣–٩١","partial":false}
+{
+ "id": "fr1-u3-l1",
+ "title": "Mes loisirs préférés",
+ "subject": "الفرنساوي",
+ "book": "Français",
+ "unit": "Unité 3 — Mon temps libre",
+ "explain": "## فكرة الدرس\nالدرس يتناول موضوع \"المدرسة في الغد\"، ويهدف إلى تنمية مهارات الطلاب في فهم النصوص والتعابير الفرنسية، بالإضافة إلى تطوير مهاراتهم في الكتابة والتفكير النقدي.\n\n## أهم المحاور\n1. **فهم النص**: يبدأ الدرس بتمارين فهم النص، حيث يُطلب من الطلاب ربط كل شخصية برؤيتها الخاصة للتعليم.\n2. **قواعد اللغة**: يتناول الدرس قواعد اللغة الفرنسية، خاصة استخدام الفعل الشكلي (Subjonctif) في الجمل التي تعبر عن الرغبة أو الحاجة أو الضرورة.\n3. **كتابة النصوص**: يُطلب من الطلاب كتابة نصوص قصيرة حول مواقف محددة، مثل كيفية التعامل مع زملاء لا يعرفون استخدام الأدوات الرقمية.\n\n## المفردات الصعبة ومعانيها\n- **اللدغة** (La ludification): جعل التعلم ممتعًا مثل اللعبة.\n- **التعلم الذاتي** (L'autoformation): التعلم من خلال الذات بدون مساعدة خارجية.\n- **الفصل المعكوس** (La classe inversée): طريقة تعليمية حيث يتعلم الطلاب الدرس في المنزل ويمارسون ما تعلموه في الفصل.\n- **التعليم الهجين** (L'enseignement hybride): مزيج من التعلم المباشر والتعلم عبر الإنترنت.\n\n## خلاصة\n- يركز الدرس على فهم النصوص الفرنسية وتحليلها، مع التركيز على استخدام الفعل الشكلي.\n- يتناول مفاهيم تعليمية حديثة مثل التعلم الذاتي والتعليم الهجين.\n- يهدف إلى تنمية مهارات الكتابة والتفكير النقدي عند الطلاب من خلال مواقف عملية.",
+ "summary": {
+  "points": [
+   "عرض نص عن بول المراهق الفرنسي وأنشطته المفضلة في أوقات الفراغ",
+   "بول يستمع للموسيقى ويشاهد الفيديوهات بعد المدرسة ويلعب كرة القدم في النادي أسبوعياً",
+   "يحب بول قراءة القصص المصورة والرسم وأحياناً يساعد أمه ويلعب ألعاب الفيديو",
+   "في الصيف يسافر بول مع عائلته إلى الإسكندرية أو شرم الشيخ لقضاء العطلات",
+   "كلارا صديقة بول تفضل أنشطة مختلفة مثل ركوب الدراجة والتصوير و تصفح الإنترنت",
+   "بول سعيد دائماً لأنه يقضي وقتاً ممتعاً مع أصدقائه وعائلته",
+   "تمارين على أفعال الهوايات: jouer à, faire de, écouter, regarder, lire",
+   "قواعد النفي: ne...pas, ne...jamais, ne...plus, ne...rien"
+  ],
+  "terms": [
+   {
+    "t": "les loisirs",
+    "d": "الهوايات أو أوقات الفراغ"
+   },
+   {
+    "t": "bande dessinée",
+    "d": "قصة مصورة / كوميكس"
+   },
+   {
+    "t": "faire du vélo",
+    "d": "ركوب الدراجة"
+   },
+   {
+    "t": "surfer sur Internet",
+    "d": "تصفح الإنترنت"
+   },
+   {
+    "t": "jeux vidéo",
+    "d": "ألعاب الفيديو"
+   },
+   {
+    "t": "passer les vacances",
+    "d": "قضاء العطلات"
+   },
+   {
+    "t": "négation",
+    "d": "النفي في الجملة الفرنسية"
+   },
+   {
+    "t": "son [j]",
+    "d": "صوت ياء مثل في fille, piano"
+   }
+  ],
+  "laws": [
+   "ne + verbe + pas = النفي العادي",
+   "ne + verbe + jamais = أبداً",
+   "ne + verbe + plus = لم يعد",
+   "ne + verbe + rien = لا شيء",
+   "jouer à + sport/jeu",
+   "faire de + sport/activité"
+  ],
+  "dates": []
+ },
+ "map": {
+  "root": "Mes loisirs préférés",
+  "branches": [
+   {
+    "name": "أنشطة بول",
+    "items": [
+     "الموسيقى والفيديوهات",
+     "كرة القدم بالنادي",
+     "قراءة القصص والرسم",
+     "ألعاب الفيديو ساعة"
+    ]
+   },
+   {
+    "name": "العطلات الصيفية",
+    "items": [
+     "السفر مع العائلة",
+     "الإسكندرية وشرم الشيخ",
+     "قضاء الإجازات"
+    ]
+   },
+   {
+    "name": "هوايات كلارا",
+    "items": [
+     "ركوب الدراجة",
+     "التصوير الفوتوغرافي",
+     "تصفح الإنترنت"
+    ]
+   },
+   {
+    "name": "قواعد النفي",
+    "items": [
+     "ne...pas",
+     "ne...jamais",
+     "ne...plus",
+     "ne...rien"
+    ]
+   },
+   {
+    "name": "الأصوات والكتابة",
+    "items": [
+     "صوت [j]: il, i+voyelle",
+     "صوت [waj]: oy+voyelle",
+     "تمارين نطق وكتابة"
+    ]
+   }
+  ]
+ },
+ "qa": [
+  {
+   "q": "Pendant son temps libre, qu'est-ce que Paul aime faire après l'école selon le document ?",
+   "choices": [
+    "il fait du vélo et prend des photos.",
+    "il voyage avec sa famille à Alexandrie.",
+    "il joue au tennis avec ses amis au club sportif.",
+    "il écoute souvent de la musique et regarde des vidéos sur Internet."
+   ],
+   "answer": 3,
+   "why": "الإجابة الصحيحة: il écoute souvent de la musique et regarde des vidéos sur Internet.",
+   "level": "basic",
+   "type": "mcq"
+  },
+  {
+   "q": "Quel loisir Clara préfère-t-elle d'après le texte ?",
+   "choices": [
+    "Elle aime regarder des matchs et cuisiner de bons plats.",
+    "Elle aime faire du vélo, prendre des photos et surfer sur Internet.",
+    "Elle préfère jouer du piano et faire du yoga.",
+    "Elle préfère lire des bandes dessinées et dessiner dans sa chambre."
+   ],
+   "answer": 1,
+   "why": "الإجابة الصحيحة: Elle aime faire du vélo, prendre des photos et surfer sur Internet.",
+   "level": "basic",
+   "type": "mcq"
+  },
+  {
+   "q": "Où est-ce que Paul voyage en été avec sa famille pour passer les vacances ?",
+   "choices": [
+    "À Paris ou à Lyon.",
+    "À Gizeh ou à Aswan.",
+    "À Alexandrie ou à Charm el-Cheïkh.",
+    "À Londres ou à Rome."
+   ],
+   "answer": 2,
+   "why": "الإجابة الصحيحة: À Alexandrie ou à Charm el-Cheïkh.",
+   "level": "basic",
+   "type": "mcq"
+  },
+  {
+   "q": "Complétez la phrase avec le verbe ou l'expression correcte: «Tu regardes toujours la télévision ? - Non, je ne regarde................ la télévision.»",
+   "choices": [
+    "jamais",
+    "rien",
+    "personne",
+    "pas"
+   ],
+   "answer": 0,
+   "why": "jamais).",
+   "level": "mid",
+   "type": "mcq"
+  },
+  {
+   "q": "Parmi ces mots du cours, lequel comporte la graphie «ille» qui se prononce [il] (et non [j]) ?",
+   "choices": [
+    "payer",
+    "ville",
+    "fille",
+    "travail"
+   ],
+   "answer": 1,
+   "why": "باقي الكلمات (fille, travail) تنطق فيها «il» أو «ille» بالصوت [j]، وpayer تحتوي على حرف y.",
+   "level": "mid",
+   "type": "mcq"
+  },
+  {
+   "q": "Qu'est-ce que Clara déteste faire d'après le document ?",
+   "choices": [
+    "Elle déteste faire du vélo.",
+    "Elle déteste surfer sur Internet.",
+    "Elle déteste écouter de la musique.",
+    "Elle déteste regarder la télévision."
+   ],
+   "answer": 3,
+   "why": "الإجابة الصحيحة: Elle déteste regarder la télévision.",
+   "level": "mid",
+   "type": "mcq"
+  },
+  {
+   "q": "Pourquoi Paul est-il toujours heureux à la fin de la journée ?",
+   "choices": [],
+   "answer": "parce qu’il passe un bon moment avec ses amis et sa famille.",
+   "why": "",
+   "level": "advanced",
+   "type": "short"
+  },
+  {
+   "q": "Mettez cette phrase à la forme négative en utilisant «jamais» ou «plus»: «Nous allons au cinéma.»",
+   "choices": [],
+   "answer": "Nous n’allons plus au cinéma. ou Nous n’allons jamais au cinéma.",
+   "why": "",
+   "level": "advanced",
+   "type": "short"
+  }
+ ],
+ "source": "المصدر: كتاب Français — Unité 3 — Mon temps libre — درس Mes loisirs préférés — صفحة ٨٣–٩١",
+ "partial": false
+}

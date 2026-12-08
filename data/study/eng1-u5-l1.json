@@ -1,1 +1,186 @@
-{"id":"eng1-u5-l1","title":"Section A: Climate Change","subject":"English","book":"English · Part 1","unit":"Unit 5 — The Greenhouse Effect","source":"","explain":"## الفكرة الأساسية\nالدرس يتناول موضوع التغير المناخي وتأثيرات الإنسان على البيئة، مع التركيز على تأثيرات التغير المناخي على الكوكب والخطوات التي يمكن اتخاذها للحد من تأثيراتها السلبية.\n\n## أهم ٤ نقاط\n- التغير المناخي: يُظهر الدرس كيف يؤدي التغير المناخي إلى زيادة درجات الحرارة العالمية وتأثيراته على البيئة والبشر.\n- التأثيرات البيئية: يُغطي الدرس التأثيرات البيئية للتغير المناخي، مثل ذوبان الجليد البحري وأحداث الطقس القاسية وتغير أنماط هطول الأمطار.\n- التكنولوجيا المتجددة: يُظهر الدرس كيف يمكن للطاقة المتجددة، مثل الطاقة الشمسية والرياح، أن تساهم في الحد من الاعتماد على الوقود الأحفوري وتقليل انبعاثات الغازات الدفيئة.\n- الخطوات الفردية والمجتمعية: يُشجع الدرس على اتخاذ خطوات فردية ومجتمعية للحد من التأثيرات السلبية للتغير المناخي، مثل تقليل استهلاك الطاقة وتعزيز استخدام الطاقة المتجددة.\n\n## خلاصة\nالدرس يسلط الضوء على أهمية فهم التغير المناخي وتأثيراته على الكوكب، ويُشجع على اتخاذ إجراءات فردية ومجتمعية للحد من هذه التأثيرات السلبية. يُظهر أيضًا كيف يمكن للتقنيات المتجددة أن تلعب دورًا هامًا في الحد من الاعتماد على الوقود الأحفوري وتقليل انبعاثات الغازات الدفيئة.","summary":{},"map":{},"qa":[{"q":"What is the primary driver of the climate crisis according to scientists?","choices":["Ocean current shifts","Natural solar cycles","Human activity","Volcanic eruptions"],"answer":2,"why":"الإجابة الصحيحة: Human activity","level":"basic","type":"mcq"},{"q":"What does the phrase «greenhouse effect» refer to in the text?","choices":["Plants growing in a greenhouse","A reduction in air pollution","The cooling of the Earth’s surface","The trapping of heat in the atmosphere"],"answer":3,"why":"الإجابة الصحيحة: The trapping of heat in the atmosphere","level":"basic","type":"mcq"},{"q":"Choose the correct vocabulary word that means «a general agreement among a group of people».","choices":["Biodiversity","Consensus","Acidification","Fraction"],"answer":1,"why":"«consensus» تعني اتفاق عام حسب قائمة معاني المفردات في النص. وباقي الكلمات لها معانٍ مختلفة تماماً.","level":"basic","type":"mcq"},{"q":"According to the podcast data, by approximately how much has the cost of solar panels fallen in the last decade?","choices":["50 %","30 %","70 %","90 %"],"answer":3,"why":"«90 %» هي النسبة الصحيحة الواردة في أسئلة الاستماع عن انخفاض تكلفة ألواح الطاقة الشمسية. وباقي النثب غير صحيحة بناءً على إحصاءات السوق.","level":"mid","type":"mcq"},{"q":"Which renewable energy source is mentioned as converting sunlight directly into electricity using photovoltaic panels?","choices":["Geothermal","Hydro","Solar","Wind"],"answer":2,"why":"بينما باقي المصادر تستخدم آليات حركية أو حرارية مختلفة.","level":"mid","type":"mcq"},{"q":"Which modal verb is used in the grammar focus to express uncertainty or hedge debatable claims?","choices":["can / could","must","should","may / might"],"answer":3,"why":"«may / might» هي المستخدمة للتعبير عن عدم اليقين. أما «must» فتعبر عن الضرورة، و«should» للنصيحة، و«can / could» للإمكانية أو القدرة.","level":"mid","type":"mcq"},{"q":"How does Dr. Layla Hussain explain that the problem of renewable energy intermittency is being solved?","choices":[],"answer":"Through advances in battery storage technology.","why":"","level":"advanced","type":"short"},{"q":"According to the text about climate change effects, which specific vulnerable group is hit hardest by reduced crop production and food security risks?","choices":[],"answer":"The poorest communities, who contribute the least to climate change.","why":"","level":"advanced","type":"short"}],"partial":false}
+{
+ "id": "eng1-u5-l1",
+ "title": "Section A: Climate Change",
+ "subject": "English",
+ "book": "English · Part 1",
+ "unit": "Unit 5 — The Greenhouse Effect",
+ "source": "",
+ "explain": "## الفكرة الأساسية\nالدرس يتناول موضوع التغير المناخي وتأثيرات الإنسان على البيئة، مع التركيز على تأثيرات التغير المناخي على الكوكب والخطوات التي يمكن اتخاذها للحد من تأثيراتها السلبية.\n\n## أهم ٤ نقاط\n- التغير المناخي: يُظهر الدرس كيف يؤدي التغير المناخي إلى زيادة درجات الحرارة العالمية وتأثيراته على البيئة والبشر.\n- التأثيرات البيئية: يُغطي الدرس التأثيرات البيئية للتغير المناخي، مثل ذوبان الجليد البحري وأحداث الطقس القاسية وتغير أنماط هطول الأمطار.\n- التكنولوجيا المتجددة: يُظهر الدرس كيف يمكن للطاقة المتجددة، مثل الطاقة الشمسية والرياح، أن تساهم في الحد من الاعتماد على الوقود الأحفوري وتقليل انبعاثات الغازات الدفيئة.\n- الخطوات الفردية والمجتمعية: يُشجع الدرس على اتخاذ خطوات فردية ومجتمعية للحد من التأثيرات السلبية للتغير المناخي، مثل تقليل استهلاك الطاقة وتعزيز استخدام الطاقة المتجددة.\n\n## خلاصة\nالدرس يسلط الضوء على أهمية فهم التغير المناخي وتأثيراته على الكوكب، ويُشجع على اتخاذ إجراءات فردية ومجتمعية للحد من هذه التأثيرات السلبية. يُظهر أيضًا كيف يمكن للتقنيات المتجددة أن تلعب دورًا هامًا في الحد من الاعتماد على الوقود الأحفوري وتقليل انبعاثات الغازات الدفيئة.",
+ "summary": {
+  "points": [
+   "التغير المناخي قضية عالمية عاجلة",
+   "النشاط البشري هو الدافع الرئيسي",
+   "التأثير الدفيئي ياحتجز الحرارة",
+   "الثلوج تذوب وترفع مستويات البحار",
+   "الأحوال الجوية المتطرفة تضر الاقتصاد",
+   "الطاقة المتجددة تقدم حلولاً",
+   "الوعي المجتمعي يرفع المسؤولية"
+  ],
+  "terms": [
+   {
+    "t": "Greenhouse Effect",
+    "d": "التأثير الدفيئي: احتجاز الحرارة في الغلاف الجوي"
+   },
+   {
+    "t": "Climate Change",
+    "d": "التغير المناخي: ارتفاع درجات الحرارة العالمية"
+   },
+   {
+    "t": "Renewable Energy",
+    "d": "الطاقة المتجددة: مصادر نظيفة مثل الشمس والرياح"
+   },
+   {
+    "t": "Carbon Dioxide",
+    "d": "ثاني أكسيد الكربون: غاز يساهم في الاحتباس الحراري"
+   },
+   {
+    "t": "Biodiversity",
+    "d": "التنوع البيولوجي: تنوع الكائنات الحية"
+   }
+  ],
+  "laws": [],
+  "dates": []
+ },
+ "map": {
+  "root": "Section A: Climate Change",
+  "branches": [
+   {
+    "name": "Causes",
+    "items": [
+     "Combustion of fossil fuels",
+     "CO2 emissions",
+     "Human activity"
+    ]
+   },
+   {
+    "name": "Effects",
+    "items": [
+     "Melting ice",
+     "Rising sea levels",
+     "Extreme weather"
+    ]
+   },
+   {
+    "name": "Solutions",
+    "items": [
+     "Solar power",
+     "Wind turbines",
+     "Hydro energy"
+    ]
+   },
+   {
+    "name": "Urgency",
+    "items": [
+     "1.5°C limit",
+     "Irreversible damage",
+     "Action needed"
+    ]
+   },
+   {
+    "name": "Youth Action",
+    "items": [
+     "Activism",
+     "Education",
+     "Community projects"
+    ]
+   }
+  ]
+ },
+ "qa": [
+  {
+   "q": "What is the primary driver of the climate crisis according to scientists?",
+   "choices": [
+    "Ocean current shifts",
+    "Natural solar cycles",
+    "Human activity",
+    "Volcanic eruptions"
+   ],
+   "answer": 2,
+   "why": "الإجابة الصحيحة: Human activity",
+   "level": "basic",
+   "type": "mcq"
+  },
+  {
+   "q": "What does the phrase «greenhouse effect» refer to in the text?",
+   "choices": [
+    "Plants growing in a greenhouse",
+    "A reduction in air pollution",
+    "The cooling of the Earth’s surface",
+    "The trapping of heat in the atmosphere"
+   ],
+   "answer": 3,
+   "why": "الإجابة الصحيحة: The trapping of heat in the atmosphere",
+   "level": "basic",
+   "type": "mcq"
+  },
+  {
+   "q": "Choose the correct vocabulary word that means «a general agreement among a group of people».",
+   "choices": [
+    "Biodiversity",
+    "Consensus",
+    "Acidification",
+    "Fraction"
+   ],
+   "answer": 1,
+   "why": "«consensus» تعني اتفاق عام حسب قائمة معاني المفردات في النص. وباقي الكلمات لها معانٍ مختلفة تماماً.",
+   "level": "basic",
+   "type": "mcq"
+  },
+  {
+   "q": "According to the podcast data, by approximately how much has the cost of solar panels fallen in the last decade?",
+   "choices": [
+    "50 %",
+    "30 %",
+    "70 %",
+    "90 %"
+   ],
+   "answer": 3,
+   "why": "«90 %» هي النسبة الصحيحة الواردة في أسئلة الاستماع عن انخفاض تكلفة ألواح الطاقة الشمسية. وباقي النثب غير صحيحة بناءً على إحصاءات السوق.",
+   "level": "mid",
+   "type": "mcq"
+  },
+  {
+   "q": "Which renewable energy source is mentioned as converting sunlight directly into electricity using photovoltaic panels?",
+   "choices": [
+    "Geothermal",
+    "Hydro",
+    "Solar",
+    "Wind"
+   ],
+   "answer": 2,
+   "why": "بينما باقي المصادر تستخدم آليات حركية أو حرارية مختلفة.",
+   "level": "mid",
+   "type": "mcq"
+  },
+  {
+   "q": "Which modal verb is used in the grammar focus to express uncertainty or hedge debatable claims?",
+   "choices": [
+    "can / could",
+    "must",
+    "should",
+    "may / might"
+   ],
+   "answer": 3,
+   "why": "«may / might» هي المستخدمة للتعبير عن عدم اليقين. أما «must» فتعبر عن الضرورة، و«should» للنصيحة، و«can / could» للإمكانية أو القدرة.",
+   "level": "mid",
+   "type": "mcq"
+  },
+  {
+   "q": "How does Dr. Layla Hussain explain that the problem of renewable energy intermittency is being solved?",
+   "choices": [],
+   "answer": "Through advances in battery storage technology.",
+   "why": "",
+   "level": "advanced",
+   "type": "short"
+  },
+  {
+   "q": "According to the text about climate change effects, which specific vulnerable group is hit hardest by reduced crop production and food security risks?",
+   "choices": [],
+   "answer": "The poorest communities, who contribute the least to climate change.",
+   "why": "",
+   "level": "advanced",
+   "type": "short"
+  }
+ ],
+ "partial": false
+}

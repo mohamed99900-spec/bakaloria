@@ -1,1 +1,203 @@
-{"id":"fr1-u1-l2","title":"Les aliments et les boissons","subject":"الفرنساوي","book":"Français","unit":"Unité 1 — Les repas et les habitudes alimentaires","explain":"## فكرة الدرس\nفكرة الدرس هي استكشاف عالم العمل في المستقبل، حيث يتغير المجال الوظيفي بسرعة بسبب التطور التكنولوجي. يركز الدرس على ثلاثة مهن جديدة: مطور الذكاء الاصطناعي، مهندس السياحة الافتراضية، ومدير التماسك الرقمي.\n\n## أهم المحاور\n1. **التعريف بالمهن الجديدة**: يُقدم الدرس ثلاثة مهن جديدة في عالم العمل: مطور الذكاء الاصطناعي، مهندس السياحة الافتراضية، ومدير التماسك الرقمي. كل مهنة تتطلب مهارات فريدة من نوعها، مثل برمجة الذكاء الاصطناعي، تصميم تجارب افتراضية، وتحفيز الروح الجماعية في بيئة العمل عن بعد.\n2. **الفرق بين المهارات الفنية والبشرية**: يُشدد الدرس على أهمية التفريق بين المهارات الفنية (Hard Skills) والبشرية (Soft Skills). المهارات البشرية تشمل الإبداع، الذكاء العاطفي، والقدرة على حل النزاعات، وهي مهارات لا يمكن استبدالها بالآلات.\n3. **التأثير على العلاقات البشرية**: يناقش الدرس تأثير العمل عن بعد على العلاقات البشرية، حيث يُشير إلى أن مدير التماسك الرقمي يعمل على الحفاظ على الروابط البشرية في بيئة العمل عن بعد.\n\n## المفردات الصعبة ومعانيها\n- **الذكاء الاصطناعي (IA)**: نظام يمكنه أداء المهام التي تتطلب عادةً ذكاءً بشريًا.\n- **السياحة الافتراضية (Tourisme Virtuel)**: تجارب افتراضية تمكن الأشخاص من زيارة الأماكن دون الحاجة إلى السفر إليها فعليًا.\n- **التماسك الرقمي (Cohésion Numérique)**: الحفاظ على الروابط البشرية في بيئة العمل عن بعد.\n- **المهارات البشرية (Soft Skills)**: مهارات مثل الإبداع، الذكاء العاطفي، والقدرة على حل النزاعات.\n\n## خلاصة\n1. **التطور في عالم العمل**: يتغير عالم العمل بسرعة بسبب التطور التكنولوجي، مما يفتح أبوابًا لمهن جديدة مثل مطور الذكاء الاصطناعي ومهندس السياحة الافتراضية.\n2. **أهمية المهارات البشرية**: المهارات البشرية مثل الإبداع والذكاء العاطفي هي أساسية في هذه المهن الجديدة ولا يمكن استبدالها بالآلات.\n3. **تحديات العمل عن بعد**: العمل عن بعد يطرح تحديات للروابط البشرية، ويتطلب مهارات خاصة مثل مدير التماسك الرقمي للحفاظ على الروح الجماعية في بيئة العمل عن بعد.","summary":{},"map":{},"qa":[{"q":"Choisissez le mot convenable pour compléter la phrase: « Je préfère manger des pommes et toi, quels............. préfères-tu ? »","choices":["plats","boissons","légumes","fruits"],"answer":3,"why":"الإجابة الصحيحة: fruits","level":"basic","type":"mcq"},{"q":"D'après les aliments présentés dans le cours, quel est le mot correct pour désigner ce produit: « du beurre » ?","choices":["un yaourt","du beurre","du lait","du fromage"],"answer":1,"why":"الإجابة الصحيحة: du beurre","level":"basic","type":"mcq"},{"q":"Choisissez le mot qui convient pour compléter la phrase suivante: « AU............, je mange du poisson ou du poulet comme plat principal. »","choices":["jus","yaourt","déjeuner","glace"],"answer":2,"why":"الإجابة الصحيحة: déjeuner","level":"basic","type":"mcq"},{"q":"Classez le mot suivant correctement selon le tableau des fruits et des légumes: « des tomates »","choices":["Un légume","Une boisson","Un fruit","Un dessert"],"answer":0,"why":"الإجابة الصحيحة: Un légume","level":"mid","type":"mcq"},{"q":"Quel est le verbe conjugué à l'impératif parmi les phrases suivantes extraites du cours ?","choices":["Vous mangez des légumes au dîner ?","Tu prends des fruits au déjeuner ?","Nous ajoutons de l’huile à la salade !","Prends des fruits au déjeuner !"],"answer":3,"why":"الإجابة الصحيحة: Prends des fruits au déjeuner !","level":"mid","type":"mcq"},{"q":"D'après la règle de l'intonation dans la phrase négative, que fait l'intonation sur le mot « pas » ?","choices":["L'intonation baisse","L'intonation disparaît","L'intonation reste plate","L'intonation monte sur « pas »"],"answer":3,"why":"الإجابة الصحيحة: L'intonation monte sur « pas »","level":"mid","type":"mcq"},{"q":"D'après le mini-dialogue de préparation de la salade verte, citez deux ingrédients qu'il faut couper.","choices":[],"answer":"les tomates, les concombres","why":"","level":"advanced","type":"short"}],"source":"المصدر: كتاب Français — Unité 1 — Les repas et les habitudes alimentaires — درس Les aliments et les boissons — صفحة ١١–١٨","partial":false}
+{
+ "id": "fr1-u1-l2",
+ "title": "Les aliments et les boissons",
+ "subject": "الفرنساوي",
+ "book": "Français",
+ "unit": "Unité 1 — Les repas et les habitudes alimentaires",
+ "explain": "## فكرة الدرس\nفكرة الدرس هي استكشاف عالم العمل في المستقبل، حيث يتغير المجال الوظيفي بسرعة بسبب التطور التكنولوجي. يركز الدرس على ثلاثة مهن جديدة: مطور الذكاء الاصطناعي، مهندس السياحة الافتراضية، ومدير التماسك الرقمي.\n\n## أهم المحاور\n1. **التعريف بالمهن الجديدة**: يُقدم الدرس ثلاثة مهن جديدة في عالم العمل: مطور الذكاء الاصطناعي، مهندس السياحة الافتراضية، ومدير التماسك الرقمي. كل مهنة تتطلب مهارات فريدة من نوعها، مثل برمجة الذكاء الاصطناعي، تصميم تجارب افتراضية، وتحفيز الروح الجماعية في بيئة العمل عن بعد.\n2. **الفرق بين المهارات الفنية والبشرية**: يُشدد الدرس على أهمية التفريق بين المهارات الفنية (Hard Skills) والبشرية (Soft Skills). المهارات البشرية تشمل الإبداع، الذكاء العاطفي، والقدرة على حل النزاعات، وهي مهارات لا يمكن استبدالها بالآلات.\n3. **التأثير على العلاقات البشرية**: يناقش الدرس تأثير العمل عن بعد على العلاقات البشرية، حيث يُشير إلى أن مدير التماسك الرقمي يعمل على الحفاظ على الروابط البشرية في بيئة العمل عن بعد.\n\n## المفردات الصعبة ومعانيها\n- **الذكاء الاصطناعي (IA)**: نظام يمكنه أداء المهام التي تتطلب عادةً ذكاءً بشريًا.\n- **السياحة الافتراضية (Tourisme Virtuel)**: تجارب افتراضية تمكن الأشخاص من زيارة الأماكن دون الحاجة إلى السفر إليها فعليًا.\n- **التماسك الرقمي (Cohésion Numérique)**: الحفاظ على الروابط البشرية في بيئة العمل عن بعد.\n- **المهارات البشرية (Soft Skills)**: مهارات مثل الإبداع، الذكاء العاطفي، والقدرة على حل النزاعات.\n\n## خلاصة\n1. **التطور في عالم العمل**: يتغير عالم العمل بسرعة بسبب التطور التكنولوجي، مما يفتح أبوابًا لمهن جديدة مثل مطور الذكاء الاصطناعي ومهندس السياحة الافتراضية.\n2. **أهمية المهارات البشرية**: المهارات البشرية مثل الإبداع والذكاء العاطفي هي أساسية في هذه المهن الجديدة ولا يمكن استبدالها بالآلات.\n3. **تحديات العمل عن بعد**: العمل عن بعد يطرح تحديات للروابط البشرية، ويتطلب مهارات خاصة مثل مدير التماسك الرقمي للحفاظ على الروح الجماعية في بيئة العمل عن بعد.",
+ "summary": {
+  "points": [
+   "قراءة قائمة طعام مطعم « Le bon goût » واستخراج المعلومات",
+   "التعرف على أسماء الأطعمة والمشروبات بالصور",
+   "تصنيف الفواكه والخضروات في جداول",
+   "التعبير عن الأذواق الغذائية وتبريرها",
+   "دراسة صيغة الأمر مع أفعال الطبخ",
+   "الفرق بين صيغتي المضارع والأمر للفعل نفسه",
+   "طلب الطعام بأسلوب مهذب باستخدام « Je voudrais »",
+   "النطق الصحيح للجمل الخبرية والاستفهامية"
+  ],
+  "terms": [
+   {
+    "t": "un restaurant",
+    "d": "مطعم: مكان يقدم فيه الطعام والشراب مقابل المال"
+   },
+   {
+    "t": "un menu",
+    "d": "قائمة طعام: الورقة التي تحتوي على أصناف الطعام وأسعارها"
+   },
+   {
+    "t": "un plat principal",
+    "d": "طبق رئيسي: الوجبة الأساسية في الطعام"
+   },
+   {
+    "t": "un dessert",
+    "d": "حلوى: طبق حلو يقدم في نهاية الوجبة"
+   },
+   {
+    "t": "l'impératif",
+    "d": "صيغة الأمر: صيغة فعل تستخدم لإعطاء أوامر أو نصائح"
+   },
+   {
+    "t": "Je voudrais",
+    "d": "أود / أريد: صيغة مهذبة لطلب شيء"
+   },
+   {
+    "t": "s'il vous plaît",
+    "d": "من فضلك: كلمة أدب تستخدم عند الطلب"
+   },
+   {
+    "t": "l'intonation",
+    "d": "النبرة/الإنطواء: ارتفاع أو انخفاض الصوت في الجملة"
+   }
+  ],
+  "laws": [
+   "الأمر للضمير (tu): يسقط حرف (s) من نهاية فعل المضارع مثل: Tu prends → Prends",
+   "الأمر للضمير (vous): يبقى فعل المضارع كما هو مثل: Vous mangez → Mangez",
+   "الأمر للضمير (nous): يبقى فعل المضارع كما هو مثل: Nous ajoutons → Ajoutons",
+   "الجملة الخبرية المثبتة: النبرة تنخفض في نهاية الجملة",
+   "الجملة الخبرية المنفية: النبرة ترتفع على (pas) ثم تنخفض في النهاية",
+   "السؤال بدون أداة استفهام: النبرة ترتفع في نهاية الجملة"
+  ],
+  "dates": []
+ },
+ "map": {
+  "root": "Les aliments et les boissons",
+  "branches": [
+   {
+    "name": "المطعم والقائمة",
+    "items": [
+     "مطعم Le bon goût",
+     "أوقات العمل 11h-23h",
+     "الحجز بالهاتف",
+     "أطباق رئيسية وحلويات"
+    ]
+   },
+   {
+    "name": "المفردات الغذائية",
+    "items": [
+     "الفواكه: تفاح برتقال فراولة",
+     "الخضروات: طماطم خيار بصل",
+     "منتجات الألبان: لبن زبادي جبنة",
+     "مشروبات: قهوة شاي عصير"
+    ]
+   },
+   {
+    "name": "التعبير عن الذوق",
+    "items": [
+     "J'aime / J'adore",
+     "Je n'aime pas",
+     "C'est délicieux / bon",
+     "التبرير بـ parce que"
+    ]
+   },
+   {
+    "name": "صيغة الأمر",
+    "items": [
+     "أفعال الطبخ: قطع أضف اخلط",
+     "قاعدة tu بدون s",
+     "قاعدة vous و nous كما هي",
+     "تمارين محوَّلة للأمر"
+    ]
+   },
+   {
+    "name": "طلب الطعام والنطق",
+    "items": [
+     "Je voudrais من فضلك",
+     "Est-ce que je peux",
+     "النبرة النازلة في الخبر",
+     "النبرة الصاعدة في السؤال"
+    ]
+   }
+  ]
+ },
+ "qa": [
+  {
+   "q": "Choisissez le mot convenable pour compléter la phrase: « Je préfère manger des pommes et toi, quels............. préfères-tu ? »",
+   "choices": [
+    "plats",
+    "boissons",
+    "légumes",
+    "fruits"
+   ],
+   "answer": 3,
+   "why": "الإجابة الصحيحة: fruits",
+   "level": "basic",
+   "type": "mcq"
+  },
+  {
+   "q": "D'après les aliments présentés dans le cours, quel est le mot correct pour désigner ce produit: « du beurre » ?",
+   "choices": [
+    "un yaourt",
+    "du beurre",
+    "du lait",
+    "du fromage"
+   ],
+   "answer": 1,
+   "why": "الإجابة الصحيحة: du beurre",
+   "level": "basic",
+   "type": "mcq"
+  },
+  {
+   "q": "Choisissez le mot qui convient pour compléter la phrase suivante: « AU............, je mange du poisson ou du poulet comme plat principal. »",
+   "choices": [
+    "jus",
+    "yaourt",
+    "déjeuner",
+    "glace"
+   ],
+   "answer": 2,
+   "why": "الإجابة الصحيحة: déjeuner",
+   "level": "basic",
+   "type": "mcq"
+  },
+  {
+   "q": "Classez le mot suivant correctement selon le tableau des fruits et des légumes: « des tomates »",
+   "choices": [
+    "Un légume",
+    "Une boisson",
+    "Un fruit",
+    "Un dessert"
+   ],
+   "answer": 0,
+   "why": "الإجابة الصحيحة: Un légume",
+   "level": "mid",
+   "type": "mcq"
+  },
+  {
+   "q": "Quel est le verbe conjugué à l'impératif parmi les phrases suivantes extraites du cours ?",
+   "choices": [
+    "Vous mangez des légumes au dîner ?",
+    "Tu prends des fruits au déjeuner ?",
+    "Nous ajoutons de l’huile à la salade !",
+    "Prends des fruits au déjeuner !"
+   ],
+   "answer": 3,
+   "why": "الإجابة الصحيحة: Prends des fruits au déjeuner !",
+   "level": "mid",
+   "type": "mcq"
+  },
+  {
+   "q": "D'après la règle de l'intonation dans la phrase négative, que fait l'intonation sur le mot « pas » ?",
+   "choices": [
+    "L'intonation baisse",
+    "L'intonation disparaît",
+    "L'intonation reste plate",
+    "L'intonation monte sur « pas »"
+   ],
+   "answer": 3,
+   "why": "الإجابة الصحيحة: L'intonation monte sur « pas »",
+   "level": "mid",
+   "type": "mcq"
+  },
+  {
+   "q": "D'après le mini-dialogue de préparation de la salade verte, citez deux ingrédients qu'il faut couper.",
+   "choices": [],
+   "answer": "les tomates, les concombres",
+   "why": "",
+   "level": "advanced",
+   "type": "short"
+  }
+ ],
+ "source": "المصدر: كتاب Français — Unité 1 — Les repas et les habitudes alimentaires — درس Les aliments et les boissons — صفحة ١١–١٨",
+ "partial": false
+}
