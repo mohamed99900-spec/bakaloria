@@ -128,6 +128,7 @@ function chrome(inner, opts = {}) {
   <aside class="drawer" id="dr" aria-hidden="true">
     <div class="dr-h"><img class="drl" src="/icons/icon-96.png" alt="بكالوريا" width="38" height="38"><div><b>بكالوريا</b><span>تانية بكالوريا</span></div></div>
     <nav>
+      <a href="#" id="bkRateLink"><span>قيّم التطبيق</span></a>
       <a href="#/" class="${cur === '' ? 'on' : ''}">الشات${icon(ICONS.chat)}</a>
       <a href="#/subjects" class="${['subjects', 'subject', 'lesson'].includes(cur) ? 'on' : ''}">المواد والدروس${icon(ICONS.book)}</a>
       <a href="#/saved" class="${cur === 'saved' ? 'on' : ''}">المحفوظات${icon(ICONS.book)}</a>
@@ -1383,19 +1384,26 @@ document.addEventListener('click', e => {
 
 /* ---------------- نظام البكالوريا ---------------- */
 let SYS = null;
+
 async function viewSystem() {
   if (!SYS) { try { SYS = await (await fetch('/data/system.json')).json(); } catch { SYS = { sections: [] }; } }
-  const secs = (SYS.sections || []).map(s => `<div class="sec sy"><h2>${esc(s.title)}</h2><ul class="syl">${s.items.map(i => `<li>${esc(i.t)}</li>`).join('')}</ul></div>`).join('');
-  const srcs = [...new Set((SYS.sections || []).flatMap(s => s.items.map(i => i.s && i.s.url)).filter(Boolean))];
-  chrome(`<section class="hero sm"><div class="kicker"><span></span>دليل الطالب<span></span></div><h1>نظام البكالوريا</h1>
-  <p>قواعد شهادة البكالوريا المصرية للسنة الدراسية ٢٠٢٦/٢٠٢٧، من مصادر رسمية. القواعد بتتغير من سنة لسنة، فاسأل مدرستك لو انت في سنة تانية.</p></section>
-  <div class="sec sy"><h2>اسأل عن النظام</h2>
-    <form class="sysf" id="sf"><textarea id="sin" rows="2" placeholder="مثال: كام فرصة امتحان في الصف التاني؟ ولا إيه مواد مسار الهندسة؟"></textarea><button class="btn gold" id="sgo" type="submit">اسأل</button></form>
-    <div id="sans"></div>
-  </div>
-  ${secs}
-  <div class="sec sy"><h2>المصادر</h2><ul class="syl syr">${srcs.map(u => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https?:\/\//, '').slice(0, 72))}</a></li>`).join('')}</ul>
-  <p class="syn">آخر تحديث: ${esc(SYS.updated || '')}</p></div>`);
+  const secs = SYS.sections || [];
+  const idx = secs.map((s, i) => '<a class="syx" href="#sys' + i + '">' + esc(s.title) + '</a>').join('');
+  const chip = o => (o && o.s && o.s.url) ? '<a class="syc" href="' + esc(o.s.url) + '" target="_blank" rel="noopener">' + esc(o.s.name || 'مصدر') + (o.s.ref ? ' · ' + esc(o.s.ref) : '') + '</a>' : '';
+  const body = secs.map((s, i) => {
+    const items = (s.items || []).map(o => '<li>' + esc(o.t) + ' ' + chip(o) + '</li>').join('');
+    const tab = (s.table && s.table.head) ? '<div class="sytw"><table class="sytab"><thead><tr>' + s.table.head.map(h => '<th>' + esc(h) + '</th>').join('') + '</tr></thead><tbody>' + (s.table.rows || []).map(r => '<tr>' + r.map(c => '<td>' + esc(c) + '</td>').join('') + '</tr>').join('') + '</tbody></table></div>' : '';
+    return '<details class="sec sy syd" id="sys' + i + '"><summary>' + esc(s.title) + '</summary>' + (s.lead ? '<p class="sylead">' + esc(s.lead) + '</p>' : '') + tab + '<ul class="syl">' + items + '</ul>' + (s.note ? '<p class="syn">' + esc(s.note) + '</p>' : '') + '</details>';
+  }).join('');
+  const srcs = [...new Set(secs.flatMap(s => (s.items || []).map(i => i.s && i.s.url).filter(Boolean)))];
+  chrome('<section class="hero sm"><div class="kicker"><span></span>دليل الطالب<span></span></div><h1>نظام البكالوريا</h1>' +
+  '<p>قواعد شهادة البكالوريا المصرية للسنة الدراسية ٢٠٢٦/٢٠٢٧. المصدر نص القرار الوزاري ١٥٠ لسنة ٢٠٢٦ وتغطية صحفية، وكل بند جنبه مصدره.</p></section>' +
+  '<div class="sec sy"><h2>اسأل عن النظام</h2>' +
+  '<form class="sysf" id="sf"><textarea id="sin" rows="2" placeholder="مثال: كام فرصة امتحان في الصف التاني؟ ولا إيه مواد مسار الهندسة؟"></textarea><button class="btn gold" id="sgo" type="submit">اسأل</button></form>' +
+  '<div id="sans"></div></div>' +
+  '<div class="sec sy"><h2>الفهرس</h2><div class="syidx">' + idx + '</div></div>' + body +
+  '<div class="sec sy"><h2>المصادر</h2><ul class="syl syr">' + srcs.map(u => '<li><a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(u.replace(/^https?:\/\//, '').slice(0, 72)) + '</a></li>').join('') + '</ul>' +
+  '<p class="syn">آخر تحديث: ' + esc(SYS.updated || '') + '</p></div>');
   const form = document.getElementById('sf'), box = document.getElementById('sans'), btn = document.getElementById('sgo');
   const hist = [];
   form.onsubmit = async e => {
@@ -1408,7 +1416,6 @@ async function viewSystem() {
     btn.disabled = false;
   };
 }
-
 /* ---------------- router ---------------- */
 let firstLoad = true;
 async function route() {
@@ -1573,3 +1580,95 @@ addEventListener('hashchange', route); route();
 
 function __bkDev(){try{var N=['mofarag_uid','bk_uid','muid'];for(var i=0;i<N.length;i++){var m=document.cookie.match(new RegExp('(?:^|; )'+N[i]+'=([^;]+)'));if(m&&m[1])return decodeURIComponent(m[1]);}var k='bk:dev',v=localStorage.getItem(k);if(!v){v='d'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem(k,v);}try{document.cookie='mofarag_uid='+encodeURIComponent(v)+'; Domain=mofarag.workers.dev; Path=/; Max-Age=63072000; SameSite=Lax';}catch(e){}return v;}catch(e){return '';}}
 (function(){try{var d=document.createElement('div');d.id='bkRev';d.textContent='المحادثات بتتراجع بشكل مجهول لتحسين التطبيق.';var s=document.createElement('style');s.textContent='#bkRev{position:fixed;left:0;right:0;bottom:1px;text-align:center;font:10px/1.5 system-ui,-apple-system,sans-serif;opacity:.42;pointer-events:none;z-index:9}';(document.head||document.documentElement).appendChild(s);document.body.appendChild(d);}catch(e){}})();
+
+
+(function(){try{
+var dev=(typeof __bkDev==='function')?__bkDev():'';if(!dev)return;
+function ls(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function lss(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+if(ls('bkRated')==='1')return;
+function post(p,b){return fetch(p,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b||{})}).then(function(r){return r.json();});}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
+var css='#bkRate{position:fixed;left:12px;right:12px;bottom:86px;max-width:520px;margin:0 auto;z-index:9998;background:#fffdf6;border:1px solid #e7dcc0;border-radius:18px;box-shadow:0 10px 30px rgba(60,45,10,.16);padding:14px 16px;direction:rtl;font-family:inherit;color:#2f2a20;display:none}'
++'#bkRate.on{display:block}'
++'#bkRate .bk-t{font-weight:700;font-size:15px;margin:0 0 2px}'
++'#bkRate .bk-s{font-size:12px;color:#8b8069;margin:0 0 10px}'
++'#bkRate .bk-x{position:absolute;top:6px;left:10px;border:0;background:transparent;font-size:20px;color:#b9ae97;cursor:pointer;line-height:1}'
++'#bkRate .bk-st{display:flex;gap:6px;justify-content:center;direction:ltr}'
++'#bkRate .bk-st button{border:0;background:transparent;font-size:30px;line-height:1;cursor:pointer;color:#ded3ba;padding:0 2px}'
++'#bkRate .bk-st button.on{color:#c99a2e}'
++'#bkRate .bk-more{display:none;margin-top:10px}'
++'#bkRate .bk-more.on{display:block}'
++'#bkRate textarea{width:100%;box-sizing:border-box;border:1px solid #e7dcc0;border-radius:12px;padding:8px 10px;font:inherit;font-size:13px;background:#fff;color:#2f2a20;resize:vertical;min-height:54px}'
++'#bkRate .bk-b{margin-top:8px;width:100%;border:0;border-radius:12px;background:#b08d3f;color:#fff;font:inherit;font-weight:700;font-size:14px;padding:10px;cursor:pointer}'
++'#bkRate .bk-b:disabled{opacity:.5}'
++'#bkRate .bk-thx{text-align:center;font-size:14px;font-weight:700;color:#5c7a3f;padding:8px 0}';
+var st=document.createElement('style');st.textContent=css;(document.head||document.documentElement).appendChild(st);
+var box=el('div');box.id='bkRate';
+function gone(anim){
+  try{
+    if(!box)return;
+    if(!anim){ if(box.parentNode)box.parentNode.removeChild(box); box=null; return; }
+    box.style.transition='opacity .45s ease, transform .45s ease';
+    box.style.opacity='0'; box.style.transform='translateY(12px)';
+    var b2=box;
+    setTimeout(function(){ try{ if(b2&&b2.parentNode)b2.parentNode.removeChild(b2); }catch(e){} box=null; },470);
+  }catch(e){}
+}
+var x=el('button','bk-x','\u00d7');box.appendChild(x);
+var t=el('div','bk-t','\u0639\u062c\u0628\u062a\u0643 \u0628\u0643\u0627\u0644\u0648\u0631\u064a\u0627\u061f');
+var sb=el('div','bk-s','\u0642\u064a\u0651\u0645\u0646\u0627 \u0628\u0646\u062c\u0645\u0627\u062a \u2014 \u0631\u0623\u064a\u0643 \u0628\u064a\u0633\u0627\u0639\u062f\u0646\u0627 \u0646\u062d\u0633\u0651\u0646');
+var stw=el('div','bk-st');var stars=[];for(var i=1;i<=5;i++){(function(k){var b=el('button','','\u2605');b.type='button';b.onclick=function(){pick(k);};stw.appendChild(b);stars.push(b);})(i);}
+var more=el('div','bk-more');
+var ta=document.createElement('textarea');ta.placeholder='\u0627\u0643\u062a\u0628 \u0631\u0623\u064a\u0643 \u0644\u0648 \u062d\u0628\u064a\u062a (\u0627\u062e\u062a\u064a\u0627\u0631\u064a)';ta.maxLength=800;
+var send=el('button','bk-b','\u0625\u0631\u0633\u0627\u0644 \u0627\u0644\u062a\u0642\u064a\u064a\u0645');send.type='button';send.disabled=true;
+more.appendChild(ta);more.appendChild(send);
+box.appendChild(t);box.appendChild(sb);box.appendChild(stw);box.appendChild(more);
+document.body.appendChild(box);
+var val=0;
+function pick(k){val=k;for(var i=0;i<5;i++){stars[i].className=(i<k)?'on':'';}send.disabled=false;more.className='bk-more on';}
+x.onclick=function(){gone(false);post('/api/rate/dismiss',{dev:dev});};
+send.onclick=function(){
+  if(!val)return;send.disabled=true;send.textContent='\u0628\u0646\u062a\u0633\u062c\u0651\u0644\u2026';
+  post('/api/rate/submit',{dev:dev,stars:val,text:(ta.value||'').slice(0,800)}).then(function(j){
+    if(j&&j.ok)lss('bkRated','1');
+    if(!box)return;
+    box.innerHTML='';
+    var th=el('div','bk-thx','\u0634\u0643\u0631\u064b\u0627 \u0644\u062a\u0642\u064a\u064a\u0645\u0643 \u2764');
+    box.appendChild(th);
+    setTimeout(function(){gone(true);},2200);
+  }).catch(function(){ if(send){send.disabled=false;send.textContent='\u0625\u0631\u0633\u0627\u0644 \u0627\u0644\u062a\u0642\u064a\u064a\u0645';} });
+};
+post('/api/rate/state',{dev:dev}).then(function(j){
+  if(!j)return;
+  if(j.rated){lss('bkRated','1');gone(false);return;}
+  if(j.show&&box)box.className='on';
+}).catch(function(){});
+window.addEventListener('pageshow',function(ev){
+  if(ls('bkRated')==='1'){gone(false);return;}
+  if(ev&&ev.persisted){post('/api/rate/state',{dev:dev}).then(function(j){if(j&&(j.rated||!j.show))gone(false);}).catch(function(){});}
+});
+}catch(e){}})();
+
+
+(function(){try{
+var id='bkSysCss'; if(document.getElementById(id)) return;
+var s=document.createElement('style'); s.id=id;
+s.textContent='.syidx{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}'
++'.syx{border:1px solid #e3d7ba;background:#fffdf6;color:#4a4132;border-radius:999px;padding:7px 13px;font-size:13px;text-decoration:none;line-height:1}'
++'.syx:active{background:#f3ead4}'
++'.syd{margin-top:14px}'
++'.syd>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;font-size:18px;font-weight:700}'
++'.syd>summary::-webkit-details-marker{display:none}'
++'.syd>summary:before{content:"›";display:inline-block;transform:rotate(90deg);transition:transform .15s;color:#b08d3f;font-size:20px;line-height:1}'
++'.syd[open]>summary:before{transform:rotate(-90deg)}'
++'.sylead{margin:8px 0 10px;color:#6d6353;font-size:14px}'
++'.syl li a.syc{display:block;width:max-content;max-width:100%;box-sizing:border-box;margin:6px 0 0;white-space:normal;overflow-wrap:anywhere;line-height:1.45;border:1px solid #e8dcc0;background:#fbf6e9;color:#8a6d2f;border-radius:8px;padding:2px 8px;font-size:11.5px;text-decoration:none;white-space:normal}'
++'.sytw{overflow-x:auto;margin:10px 0;-webkit-overflow-scrolling:touch}'
++'.sytab{width:100%;border-collapse:collapse;min-width:0;font-size:13px}'
++'.sytab th,.sytab td{border:1px solid #eae0c8;padding:8px 10px;text-align:right}'
++'.sytab th{background:#f7f0dd;font-weight:700}'
++'.sytab tr:nth-child(even) td{background:#fdfbf5}'
++'@media(max-width:520px){.sytab{min-width:0;font-size:12px}.syd>summary{font-size:16px}}';
+(document.head||document.documentElement).appendChild(s);
+}catch(e){}})();
