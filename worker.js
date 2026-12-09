@@ -495,6 +495,22 @@ function srcLine(bk, u, l) {
 }
 __name(srcLine, "srcLine");
 
+var PHOTO_BOILER = /حل\s+(?:الأسئلة|الاسئله|الأسئله)\s+اللي\s+في\s+(?:الصورة|الصوره|الصور|الملفات|الملف)\s+(?:دي|ده)\s*(?:أو|او)?\s*(?:اشرحها|اشرحه)?(?:\s*(?:بالتفصيل|واربطها\s+بالدرس|وربطها\s+بالدرس))?(?:[،,]?\s*ولو\s+فيها\s+تمرين\s+جاوب\s+كل\s+فقراته)?/g;
+function stripBoiler(q) {
+  return String(q || "").replace(PHOTO_BOILER, " ").replace(/\s+/g, " ").trim();
+}
+function labelSid(cur, q2, extraTxt) {
+  const typed = stripBoiler(q2);
+  let sid = null;
+  if (typed.length >= 3) sid = cSubject(typed) || detectSubject(typed, true);
+  if (!sid) {
+    const content = String(extraTxt || "").slice(0, 4e3);
+    if (content.length >= 20) sid = cSubject(content) || detectSubject(content, true);
+  }
+  return sid && cur.subjects && cur.subjects[sid] ? sid : null;
+}
+__name(labelSid, "labelSid");
+
 function curriculumAnswer(cur, q) {
   if (!cIntent(q)) return null;
   const sid = cSubject(q);
@@ -1523,11 +1539,8 @@ ${ptxt}
     if (!out2) return json({ error: NEUTRAL.busy }, 503);
     out2 = stripSource(cleanText(out2, cur.watermarks));
     if (!out2 || looksBad(out2, q2)) return json({ error: NEUTRAL.busy }, 503);
-    const qSid = cSubject(q2) || detectSubject(q2, true);
-    const chatSid = lastChatSubject(cur, hist);
-    const SWITCHQ = /(كتاب|مادة|منهج|وحدة|وحده|درس|فهرس)/;
-    const sidGen = (chatSid && !(qSid && qSid !== chatSid && SWITCHQ.test(q2))) ? chatSid : (qSid || chatSid);
-    if (sidGen && cur.subjects[sidGen]) {
+    const sidGen = labelSid(cur, q2, extraTxt);
+    if (sidGen) {
       const SG = cur.subjects[sidGen];
       const bkName = (SG.books && SG.books[0] && SG.books[0].title) || SG.title;
       out2 = out2 + "\n\nالمصدر: كتاب " + bkName + " — منهج " + SG.title;
